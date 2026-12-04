@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="وقتي — مخططك الذكي للحياة والدراسة والعمل">
+<link rel="manifest" href="manifest.webmanifest">
+<title>وقتي | مخططك الذكي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#26334d;--text:#f4f7ff;--muted:#91a0bb;--purple:#8b7cff;--cyan:#56d6d0;--green:#4ed6a0;--orange:#ffbd69;--red:#ff7588}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#28315b 0,transparent 35%),var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1240px;margin:auto;padding:26px 22px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--purple),#4c70d9);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 28px #7568ff44}
+.brand h1{font-size:24px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.header-actions{display:flex;align-items:center;gap:10px}.date-chip,.profile{border:1px solid var(--line);background:#121a2dcc;border-radius:14px;padding:10px 14px;color:#cbd5eb;font-size:13px}
+.profile{display:flex;align-items:center;gap:9px}.avatar{width:29px;height:29px;border-radius:10px;background:#33466b;display:grid;place-items:center;color:#fff;font-weight:700}
+.welcome{display:flex;justify-content:space-between;align-items:end;margin:26px 0 20px}.welcome h2{font-size:28px;margin:0 0 5px}.welcome p{color:var(--muted);margin:0}.welcome .hint{color:#b7c2d9;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat,.panel{background:linear-gradient(145deg,#151f35ed,#10182a);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 35px #0002}
+.stat{padding:18px;display:flex;align-items:center;gap:14px}.stat-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:#8b7cff22}.stat:nth-child(2) .stat-icon{background:#56d6d022}.stat:nth-child(3) .stat-icon{background:#ffbd6922}.stat:nth-child(4) .stat-icon{background:#4ed6a022}.stat strong{font-size:23px;display:block}.stat small{color:var(--muted);font-size:12px}
+.main-grid{display:grid;grid-template-columns:1.45fr .85fr;gap:16px}.panel{padding:21px;margin-bottom:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.panel h3{font-size:17px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.btn{background:linear-gradient(135deg,var(--purple),#6a68db);color:white;padding:10px 15px;border-radius:12px;font-weight:600;font-size:13px;box-shadow:0 7px 20px #7568ff2b}.btn.secondary{background:#202c45;color:#dce5f8;box-shadow:none;border:1px solid var(--line)}.btn.teal{background:linear-gradient(135deg,#36bdb4,#248f9b)}
+.task-list{display:grid;gap:10px}.task{display:flex;align-items:center;gap:12px;padding:13px;background:#19243a;border:1px solid #26344d;border-radius:14px}.task.done{opacity:.55}.task.done .task-title{text-decoration:line-through}.check{appearance:none;width:20px;height:20px;border:1.5px solid #637493;border-radius:7px;display:grid;place-items:center;flex-shrink:0;cursor:pointer}.check:checked{background:var(--green);border-color:var(--green)}.check:checked:after{content:'✓';color:#09251d;font-weight:800;font-size:13px}
+.task-info{flex:1;min-width:0}.task-title{font-size:14px;font-weight:600}.task-meta{font-size:11px;color:var(--muted);margin-top:4px}.tag{font-size:10px;border-radius:20px;padding:5px 9px;background:#8b7cff20;color:#bdb5ff;white-space:nowrap}.tag.high{background:#ff758822;color:#ff9aaa}.tag.medium{background:#ffbd6922;color:#ffd08d}.tag.low{background:#4ed6a022;color:#76e8bd}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #33415c;border-radius:14px;font-size:13px}
+.ai-card{background:linear-gradient(140deg,#252b56,#18294a 65%,#173b49);border:1px solid #48518a;border-radius:17px;padding:17px;margin-bottom:15px}.ai-top{display:flex;gap:10px;align-items:center}.ai-spark{width:37px;height:37px;border-radius:12px;background:#a99cff28;display:grid;place-items:center;font-size:20px}.ai-card h4{margin:0;font-size:14px}.ai-card p{font-size:12px;color:#c2cbe3;line-height:1.8;margin:10px 0 14px}
+.progress-wrap{height:8px;background:#26334d;border-radius:9px;overflow:hidden;margin:12px 0 7px}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:9px;transition:width .3s}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{padding:10px 2px;text-align:center;border-radius:12px;background:#19243a;border:1px solid transparent;color:#aebbd2;font-size:11px}.day b{display:block;font-size:16px;color:#fff;margin-top:5px}.day.today{border-color:var(--purple);background:#7f70ff20;color:#c8c1ff}
+.focus{text-align:center;padding:8px 0 3px}.timer{font-size:54px;font-weight:700;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:8px}.timer-label{color:var(--muted);font-size:12px}.timer-actions{display:flex;justify-content:center;gap:8px;margin-top:13px}.focus-settings{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end;margin:14px auto 4px;max-width:390px;text-align:right}.focus-settings input{min-width:0}.focus-presets{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:10px}.focus-presets button{background:#202c45;color:#dce5f8;border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:12px}.focus-presets button.active{border-color:var(--purple);background:#8b7cff25;color:#d5ceff}.focus-hint{font-size:11px;color:var(--muted);margin-top:9px}
+input,select,textarea{width:100%;background:#0e1729;border:1px solid #33415c;color:var(--text);padding:11px 12px;border-radius:11px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--purple)}label{font-size:12px;color:#b7c3d9;display:block;margin:0 0 7px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#050914c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.modal-box{width:min(500px,100%);background:#151f35;border:1px solid #3a4968;border-radius:20px;padding:22px;box-shadow:0 25px 80px #0009}.modal-box h3{margin:0 0 18px}.modal-actions{display:flex;gap:9px;justify-content:flex-start;margin-top:18px}
+.assistant-answer{white-space:pre-line;background:#0e1729;border:1px solid #33415c;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.8;color:#d9e3f7}
+a.btn{display:block;text-align:center;text-decoration:none}
+.subject{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#19243a;border:1px solid #26344d;border-radius:12px;font-size:13px}.subject span{flex:1}.subject button{background:#202c45;color:#dce5f8;border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:11px}
+.note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:12px}
+.streakchip{border:1px solid #5a4a2a;background:#2a2112cc;border-radius:14px;padding:10px 14px;font-size:13px;color:#ffd08d;font-weight:600;white-space:nowrap}
+.banner{background:linear-gradient(135deg,#2b2a55,#1d3a4a);border:1px solid #48518a;border-radius:16px;padding:14px 16px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;font-size:13px;line-height:1.9}.banner b{display:block;font-size:14px;margin-bottom:2px}.banner button{background:#ffffff18;color:#dce5f8;border-radius:9px;padding:5px 10px;font-size:11px;flex-shrink:0}
+.task-note{font-size:12px;color:#c2cbe3;margin-top:6px;white-space:pre-line;line-height:1.7}
+.tag.exam{background:#ff758822;color:#ff9aaa}.tag.hw{background:#56d6d022;color:#7ee6e0}.tag.src{background:#ffbd6922;color:#ffd08d}
+.day.active{border-color:#ffbd69}.day .flame{display:block;font-size:12px;height:14px}
+textarea{resize:vertical}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.switch{display:flex;align-items:center;gap:10px;font-size:13px;color:#dce5f8;margin-bottom:12px}.switch input{width:auto}
+.import-item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px;background:#19243a;border:1px solid #26344d;border-radius:12px;margin-top:8px;font-size:13px}.import-item input[type=date]{width:140px;padding:6px 8px;font-size:12px}.import-item input[type=checkbox]{width:18px;height:18px}
+.tool-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tool-tabs .btn{padding:8px 12px;font-size:12px}.tool-tabs .btn.on{background:linear-gradient(135deg,var(--purple),#6a68db);color:#fff;border-color:transparent}
+.gpa-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-bottom:8px}.gpa-row button{background:none;color:#8291ad;font-size:18px}
+.tool-actions{display:flex;gap:8px;margin-top:12px}
+footer{text-align:center;color:#667590;font-size:11px;margin-top:18px}
+
+.life-meta{font-size:11px;color:var(--muted);margin-top:4px}.week-field textarea{min-height:92px;line-height:1.7}.week-field{background:#19243a;border:1px solid #26344d;border-radius:13px;padding:10px}.week-field label{font-weight:700;color:#e1e8f7}.week-field input{margin-bottom:8px}.week-field textarea{background:#101a2d}.life-actions{display:flex;gap:6px;align-items:center}.life-actions button{background:none;color:#aab8d2;font-size:17px;padding:4px}.life-empty{color:var(--muted);font-size:12px}
+@media print{body{background:#fff!important;color:#111!important}.app>header,.app>.welcome,.app>.stats,footer,.modal,.main-grid aside{display:none!important}.main-grid{display:block!important}.main-grid main{display:block!important}.main-grid main>.panel{display:none!important}#weeklyPlanner{display:block!important;background:#fff!important;color:#111!important;border:0!important;box-shadow:none!important}#weeklyPlanner .sub,#weeklyPlanner .note{color:#444!important}#weeklyPlanner .panel-head .tag,#weeklyPlanner .tool-actions{display:none!important}#weeklyGrid{grid-template-columns:repeat(2,1fr)!important}#weeklyGrid .week-field{background:#fff!important;border:1px solid #888!important;break-inside:avoid}#weeklyGrid .week-field label{color:#111!important}#weeklyGrid input,#weeklyGrid textarea{background:#fff!important;color:#111!important;border:0!important;padding:4px 0!important}#weeklyPlanner h3{color:#111!important}}
+
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.main-grid{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column;gap:8px}.header-actions .date-chip{display:none}}
+@media(max-width:500px){.app{padding:18px 13px 40px}.brand h1{font-size:21px}.profile{padding:7px}.stats{gap:9px}.stat{padding:13px;gap:9px}.stat strong{font-size:19px}.stat-icon{width:37px;height:37px}.panel{padding:16px}.task{padding:11px}.tag{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.welcome h2{font-size:24px}}
+
+/* Navigation, profile and preferences */
+.main-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:10px;background:#121a2dcc;border:1px solid var(--line);border-radius:16px;position:sticky;top:8px;z-index:3;backdrop-filter:blur(12px)}
+.main-nav button{background:transparent;color:#b7c3d9;border:1px solid transparent;border-radius:11px;padding:10px 14px;font-size:13px;font-weight:600}
+.main-nav button.active{background:#8b7cff24;border-color:#8b7cff88;color:#e4dfff}
+.subnav{display:flex;gap:7px;flex-wrap:wrap;margin:-7px 0 18px}.subnav button{background:#19243a;color:#cbd5eb;border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:11px}
+.page-hidden{display:none!important}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.profile-card{display:flex;gap:14px;align-items:center;padding:15px;background:#19243a;border:1px solid #26344d;border-radius:14px;margin-bottom:14px}.profile-big-avatar{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--purple),#4c70d9);display:grid;place-items:center;font-size:25px;font-weight:700}.settings-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 0;border-bottom:1px solid var(--line)}.settings-row:last-child{border:0}.settings-row .setting-copy{min-width:0}.settings-row strong{font-size:13px;display:block}.settings-row small{font-size:11px;color:var(--muted)}.settings-row select{max-width:190px}.danger-btn{background:#6b2735;color:#ffe1e6;border:1px solid #9c4052;border-radius:10px;padding:9px 12px;font-size:12px}.light-mode{--bg:#f2f5fb;--panel:#fff;--panel2:#f3f6fc;--line:#d9e0ed;--text:#172033;--muted:#66748d;background:#f2f5fb;color:#172033}.light-mode .stat,.light-mode .panel{background:#fff;box-shadow:0 8px 24px #2030500b}.light-mode .date-chip,.light-mode .profile,.light-mode .main-nav{background:#fff;color:#33415c}.light-mode .task,.light-mode .day,.light-mode .subject,.light-mode .week-field,.light-mode .profile-card,.light-mode .subnav button{background:#f5f7fc;border-color:#dce3ef;color:#24314a}.light-mode input,.light-mode select,.light-mode textarea{background:#fff;color:#172033;border-color:#cbd5e1}.light-mode .main-nav button{color:#46546c}.light-mode .main-nav button.active{color:#5548b7;background:#eeeaff}.light-mode .btn.secondary{background:#eef2fa;color:#33415c;border-color:#d5ddec}.light-mode .task-title,.light-mode .week-field label{color:#172033}
+@media(max-width:760px){.main-nav{position:static}.main-nav button{flex:1 1 28%;padding:9px 7px}.profile-grid{grid-template-columns:1fr}.settings-row{align-items:flex-start;flex-direction:column}.settings-row select{max-width:none}}
+
+
+/* WAQTI onboarding & competition polish */
+.audience-hidden{display:none!important}
+.onboard{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,8,20,.94);backdrop-filter:blur(16px);overflow:auto}
+.onboard.show{display:flex}.onboard-box{width:min(820px,100%);max-height:calc(100vh - 36px);overflow:auto;background:linear-gradient(145deg,#182541,#10182a);border:1px solid #394a70;border-radius:26px;padding:clamp(20px,4vw,38px);box-shadow:0 30px 100px #0009}
+.onboard-brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.onboard-logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#8b7cff,#36bdb4);display:grid;place-items:center;font-size:25px}.onboard-brand strong{font-size:21px}.onboard-brand small{display:block;color:#9eacc8;margin-top:2px}
+.onboard-progress{height:6px;background:#293753;border-radius:20px;overflow:hidden;margin:0 0 26px}.onboard-progress span{display:block;height:100%;width:33.333%;background:linear-gradient(90deg,#8b7cff,#56d6d0);transition:width .25s}
+.onboard-step{display:none}.onboard-step.active{display:block}.onboard-step h2{font-size:clamp(23px,4vw,32px);margin:0 0 8px}.onboard-step>p{color:#a9b7d0;margin:0 0 22px;line-height:1.8;font-size:14px}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.role-card{background:#1b2942;border:1px solid #354665;border-radius:17px;padding:17px 13px;text-align:right;color:#eaf0ff;min-height:116px;transition:.2s}.role-card:hover,.role-card.selected{border-color:#9a8cff;background:#292b53;transform:translateY(-2px);box-shadow:0 8px 24px #7568ff20}.role-card .emoji{font-size:25px;display:block;margin-bottom:8px}.role-card b{display:block;font-size:14px}.role-card small{display:block;color:#a8b5ce;font-size:11px;margin-top:5px;line-height:1.5}
+.onboard-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.onboard-field.full{grid-column:1/-1}.onboard-field label{font-size:12px;color:#bdc9df;display:block;margin-bottom:7px}.onboard-field input,.onboard-field select,.onboard-field textarea{background:#0d1729;border:1px solid #354665;color:#f5f7ff;border-radius:12px;padding:12px;width:100%}
+.day-picks{display:flex;gap:8px;flex-wrap:wrap}.day-picks label{display:flex;align-items:center;gap:6px;background:#1b2942;border:1px solid #354665;padding:8px 11px;border-radius:10px;margin:0}.day-picks input{width:auto;accent-color:#8b7cff}
+.onboard-actions{display:flex;justify-content:space-between;gap:10px;margin-top:25px}.onboard-actions button{min-width:115px}.onboard-note{font-size:11px;color:#8798b6;margin-top:14px;line-height:1.7}
+.generated-plan{margin-top:14px;background:#111d33;border:1px solid #43547b;border-radius:15px;padding:16px}.generated-plan h4{margin:0 0 10px}.generated-plan .slot{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #293954;font-size:12px}.generated-plan .slot:last-child{border:0}.generated-plan .time{color:#a99cff;min-width:105px;font-weight:700}.setup-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:#8b7cff20;border:1px solid #8b7cff55;border-radius:20px;color:#d3ccff;font-size:11px;margin-top:8px}
+@media(max-width:650px){.role-grid{grid-template-columns:1fr 1fr}.onboard-fields{grid-template-columns:1fr}.onboard-field.full{grid-column:auto}.onboard-box{padding:20px}.role-card{min-height:100px}}
+
+
+.smart-planner{padding:17px;border:1px solid #665bb855;border-radius:17px;background:linear-gradient(135deg,#24254a99,#122b3a99);margin-bottom:17px}.smart-planner-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:13px}.smart-planner-head b{font-size:16px}.smart-planner-head p{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.7}.smart-badge{font-size:9px;letter-spacing:1px;color:#c9c0ff;border:1px solid #8b7cff66;border-radius:20px;padding:6px 9px;white-space:nowrap}.smart-planner>label{display:block;font-size:12px;color:#bdc9df;margin-bottom:7px}.smart-planner textarea{width:100%;background:#0d1729;border:1px solid #354665;color:#f5f7ff;border-radius:12px;padding:11px}.smart-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:11px}.smart-status{font-size:11px;color:var(--muted)}.smart-result{margin-top:14px;padding:15px;background:#101b30;border:1px solid #43547b;border-radius:14px}.smart-result h4{margin:0 0 8px}.smart-result p{font-size:13px;line-height:1.8;color:#d2def2;margin:5px 0}.smart-result ul{margin:7px 0;padding-right:20px;color:#d2def2;font-size:12px;line-height:1.9}.smart-slot{display:grid;grid-template-columns:105px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #293954;font-size:12px}.smart-slot:last-child{border-bottom:0}.smart-slot time{color:#b7aaff;font-weight:700;direction:ltr;text-align:right}.smart-result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.smart-result .muted{font-size:11px;color:#9eacc8}@media(max-width:500px){.smart-slot{grid-template-columns:1fr;gap:3px}}
+
+
+.insight-stats{margin:0 0 14px}.ins-bars{height:190px;display:flex;align-items:end;justify-content:space-around;gap:10px;padding:10px 4px 0;border-bottom:1px solid var(--line)}.ins-bar-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;min-width:0}.ins-bar{width:min(34px,70%);min-height:3px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,var(--cyan),var(--purple));position:relative}.ins-bar-col b{font-size:11px}.ins-bar-col small{font-size:10px;color:var(--muted)}.ins-row{display:flex;align-items:center;gap:9px;margin:13px 0;font-size:12px}.ins-track{height:9px;flex:1;background:#26334d;border-radius:9px;overflow:hidden}.ins-fill{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--purple),var(--cyan))}.ins-suggestions{display:grid;gap:9px}.ins-suggestion{padding:11px 12px;border:1px solid var(--line);background:#19243a;border-radius:12px;font-size:12px;line-height:1.8}.light-mode .ins-suggestion{background:#f5f7fc}
+@media(max-width:700px){.insight-stats{grid-template-columns:repeat(2,1fr)!important}.main-grid[style*="grid-template-columns:1.15fr"] ,.main-grid[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}}
+
+</style>
+</head>
+<body>
+
+<div class="onboard" id="onboard" role="dialog" aria-modal="true" aria-labelledby="obTitle">
+ <div class="onboard-box">
+  <div class="onboard-brand"><div class="onboard-logo">◷</div><div><strong>وَقْتي</strong><small>خطتك تبدأ بفهم يومك</small></div></div>
+  <div class="onboard-progress"><span id="obProgress"></span></div>
+  <section class="onboard-step active" data-step="1">
+   <h2 id="obTitle">أهلاً بك في وقتي 👋</h2><p>خلّنا نجهز مساحة تناسب حياتك. اختر الفئة الأقرب لك، وتقدر تعدّل اختياراتك لاحقاً.</p>
+   <div class="role-grid">
+    <button class="role-card" data-role="student" onclick="obChooseRole('student',this)"><span class="emoji">🎒</span><b>طالب مدرسي</b><small>واجبات، اختبارات، ومذاكرة</small></button>
+    <button class="role-card" data-role="university" onclick="obChooseRole('university',this)"><span class="emoji">🎓</span><b>طالب جامعي</b><small>محاضرات، مشاريع، وتسليمات</small></button>
+    <button class="role-card" data-role="employee" onclick="obChooseRole('employee',this)"><span class="emoji">💼</span><b>موظف</b><small>دوام، اجتماعات، ومهام العمل</small></button>
+    <button class="role-card" data-role="freelancer" onclick="obChooseRole('freelancer',this)"><span class="emoji">🚀</span><b>عمل حر / صاحب مشروع</b><small>عملاء، مشاريع، ومواعيد</small></button>
+    <button class="role-card" data-role="personal" onclick="obChooseRole('personal',this)"><span class="emoji">🌿</span><b>تنظيم شخصي</b><small>عادات، أهداف، وحياة يومية</small></button>
+    <button class="role-card" data-role="other" onclick="obChooseRole('other',this)"><span class="emoji">✨</span><b>فئة أخرى</b><small>أنشئ نظامك بطريقتك</small></button>
+   </div>
+   <div class="onboard-actions"><span></span><button class="btn" onclick="obNext(2)">التالي ←</button></div>
+  </section>
+  <section class="onboard-step" data-step="2">
+   <h2>وش تبغى تحقق؟ 🎯</h2><p>حدد هدفك وأهم مجالاتك عشان تكون الخطة واقعية ومناسبة لك.</p>
+   <div class="onboard-fields">
+    <div class="onboard-field"><label>اسمك (اختياري)</label><input id="obName" maxlength="40" placeholder="كيف نناديك؟"></div>
+    <div class="onboard-field"><label>هدفك الأساسي</label><select id="obGoal"><option value="التوازن وإنجاز المهام">التوازن وإنجاز المهام</option><option value="رفع الإنتاجية">رفع الإنتاجية</option><option value="التفوق الدراسي">التفوق الدراسي</option><option value="إنجاز مشاريع العمل">إنجاز مشاريع العمل</option><option value="تطوير العادات الشخصية">تطوير العادات الشخصية</option><option value="تقليل التسويف">تقليل التسويف</option></select></div>
+    <div class="onboard-field"><label>أهم مجال عندك</label><select id="obFocus"><option>الدراسة والتعلم</option><option>العمل والوظيفة</option><option>المشاريع والعمل الحر</option><option>الصحة والعادات</option><option>الحياة الشخصية والمنزل</option><option>مزيج من كل شيء</option></select></div>
+    <div class="onboard-field"><label>كم وقت تقدر تخصص يومياً؟</label><select id="obHours"><option value="2">ساعة إلى ساعتين</option><option value="3" selected>2 إلى 3 ساعات</option><option value="4">3 إلى 4 ساعات</option><option value="6">4 إلى 6 ساعات</option><option value="8">أكثر من 6 ساعات</option></select></div>
+    <div class="onboard-field"><label>بداية يومك المعتادة</label><input id="obWake" type="time" value="07:00"></div>
+    <div class="onboard-field"><label>نهاية يومك المعتادة</label><input id="obSleep" type="time" value="22:00"></div>
+    <div class="onboard-field full"><label>أيامك النشطة</label><div class="day-picks" id="obDays"><label><input type="checkbox" value="0" checked> الأحد</label><label><input type="checkbox" value="1" checked> الإثنين</label><label><input type="checkbox" value="2" checked> الثلاثاء</label><label><input type="checkbox" value="3" checked> الأربعاء</label><label><input type="checkbox" value="4" checked> الخميس</label><label><input type="checkbox" value="5"> الجمعة</label><label><input type="checkbox" value="6"> السبت</label></div></div>
+    <div class="onboard-field full"><label>التزامات ثابتة (اختياري)</label><input id="obCommitments" maxlength="120" placeholder="مثلاً: دوام من 8 صباحاً إلى 3 عصراً"></div>
+   </div>
+   <div class="onboard-actions"><button class="btn secondary" onclick="obNext(1)">→ السابق</button><button class="btn" onclick="obNext(3)">التالي ←</button></div>
+  </section>
+  <section class="onboard-step" data-step="3">
+   <h2>باقي خطوة ونبني خطتك ✨</h2><p>راجع اختياراتك، ثم أنشئ لوحة تنظيمك. تقدر ترجع وتغيّرها في أي وقت.</p>
+   <div id="obSummary" class="generated-plan"></div>
+   <div class="onboard-actions"><button class="btn secondary" onclick="obNext(2)">→ تعديل الاختيارات</button><button class="btn teal" onclick="finishOnboarding()">أنشئ مساحة وقتي</button></div>
+   <div class="onboard-note">بياناتك تحفظ على هذا الجهاز فقط في هذه النسخة. لا تكتب معلومات حساسة في خانة الالتزامات.</div>
+  </section>
+ </div>
+</div>
+
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">◷</div><div><h1>وَقْتي</h1><p>مخططك الذكي للحياة والدراسة والعمل</p></div></div>
+ <div class="header-actions"><div class="streakchip" id="streakChip">🔥 0</div><div class="date-chip" id="todayDate"></div><div class="profile"><div class="avatar">ط</div><span>مساحتي الشخصية</span></div></div>
+</header>
+
+<nav class="main-nav" aria-label="التنقل الرئيسي" id="mainNav">
+ <button class="active" data-page="home" onclick="showPage('home',this)">⌂ الرئيسية</button>
+ <button data-page="insights" onclick="showPage('insights',this)">📊 التحليلات</button>
+ <button data-page="study" onclick="showPage('study',this)">📚 الدراسة</button>
+ <button data-page="planner" onclick="showPage('planner',this)">🗓 التخطيط</button>
+ <button data-page="tools" onclick="showPage('tools',this)">🧰 الأدوات</button>
+ <button data-page="profile" onclick="showPage('profile',this)">👤 ملفي</button>
+ <button data-page="settings" onclick="showPage('settings',this)">⚙ الإعدادات</button>
+</nav>
+<div class="subnav" id="subNav" aria-label="القائمة الفرعية">
+ <button onclick="jumpTo('taskList')">مهامي</button><button onclick="jumpTo('studyChecklist')">قوائم الاختبارات</button><button onclick="jumpTo('lifePlanner')">تنظيم الحياة</button><button onclick="jumpTo('weeklyPlanner')">الجدول الأسبوعي</button>
+</div>
+
+<div class="banner" id="reminderBanner" style="display:none"></div>
+<section class="welcome"><div><h2>أهلاً بك، لننجز يومك ✨</h2><p>خطوة صغيرة اليوم تصنع فرقاً كبيراً غداً.</p></div><div class="hint" id="streakHint">خطط بذكاء • أنجز بهدوء • تقدّم باستمرار</div></section>
+<section class="stats">
+ <div class="stat"><div class="stat-icon">▣</div><div><strong id="totalTasks">0</strong><small>إجمالي المهام</small></div></div>
+ <div class="stat"><div class="stat-icon">✓</div><div><strong id="doneTasks">0</strong><small>مهام مكتملة</small></div></div>
+ <div class="stat"><div class="stat-icon">◷</div><div><strong id="remainingTasks">0</strong><small>مهام متبقية</small></div></div>
+ <div class="stat"><div class="stat-icon">✦</div><div><strong id="completion">0%</strong><small>نسبة الإنجاز</small></div></div>
+</section>
+<div class="main-grid">
+ <main>
+  <section class="panel">
+   <div class="panel-head"><div><h3>🗒 مذكرتي السريعة</h3><div class="sub">أخذت واجباً؟ اكتبه هنا قبل ما تنساه</div></div></div>
+   <textarea id="nqText" rows="3" placeholder="مثلاً: حل تمارين صفحة 45 و46 من كتاب الرياضيات، التسليم الأحد"></textarea>
+   <div class="form-grid" style="margin-top:10px">
+    <div class="field"><label>المادة</label><input id="nqSubject" list="subjectsList" placeholder="اختر أو اكتب"></div>
+    <div class="field"><label>موعد التسليم</label><input id="nqDate" type="date"></div>
+    <div class="field full"><label>النوع</label><select id="nqType"><option value="homework">واجب</option><option value="exam">اختبار</option><option value="task">مهمة أخرى</option></select></div>
+   </div>
+   <button class="btn" style="width:100%;margin-top:12px" onclick="saveQuickNote()">حفظ في مذكرتي</button>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>🎯 قوائم مذاكرة الاختبارات</h3><div class="sub">تابع تقدمك في القدرات والتحصيلي وSTEP — تحفظ تلقائياً على جهازك</div></div></div>
+   <div class="tool-tabs" id="studyTabs">
+    <button class="btn on" onclick="showStudy('qudrat',this)">القدرات</button>
+    <button class="btn secondary" onclick="showStudy('tahsili',this)">التحصيلي</button>
+    <button class="btn secondary" onclick="showStudy('step',this)">STEP</button>
+   </div>
+   <div id="studyProgress" class="progress-label"><span>نسبة الإنجاز</span><b>0%</b></div>
+   <div class="progress-wrap"><div class="progress" id="studyBar"></div></div>
+   <div class="task-list" id="studyChecklist"></div>
+   <div class="note">ضع علامة ✓ عند إكمال كل جزء. يمكنك تعديل القائمة لاحقاً حسب مصادر مذاكرتك ومستواك.</div>
+  </section>
+  <section class="panel" id="lifePlanner">
+   <div class="panel-head"><div><h3>🧭 تنظيم يومك وحياتك</h3><div class="sub">المهام المنزلية، المؤجلة، المشاريع، والأهداف في مكان واحد</div></div><button class="btn" onclick="openLifeModal()">＋ إضافة عنصر</button></div>
+   <div class="tool-tabs" id="lifeTabs">
+    <button class="btn on" onclick="showLife('all',this)">الكل</button><button class="btn secondary" onclick="showLife('home',this)">🏠 منزلية</button><button class="btn secondary" onclick="showLife('deferred',this)">⏳ مؤجلة</button><button class="btn secondary" onclick="showLife('project',this)">🚀 مشاريع</button><button class="btn secondary" onclick="showLife('goal',this)">🎯 أهداف</button>
+   </div>
+   <div class="smart-planner">
+    <div class="smart-planner-head"><div><b>✨ نظّم حياتي</b><p>حوّل مهامك والتزاماتك إلى جدول يومي واقعي بمساعدة الذكاء الاصطناعي.</p></div><span class="smart-badge">AI PLANNER</span></div>
+    <label for="plannerConstraints">تفاصيل إضافية أو مواعيد ثابتة (اختياري)</label>
+    <textarea id="plannerConstraints" rows="3" maxlength="1000" placeholder="مثلاً: عندي دوام من 8 صباحاً إلى 2 ظهراً، وأفضّل إنجاز المهام الصعبة بعد العصر..."></textarea>
+    <div class="smart-actions"><button class="btn teal" id="smartPlanBtn" onclick="createSmartPlan()">✦ أنشئ خطتي الذكية</button><span class="smart-status" id="smartPlanStatus">سيستخدم مهامك وأهدافك وإعدادات يومك.</span></div>
+    <div class="adaptive-box" style="margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface,rgba(255,255,255,.025))">
+     <div style="font-weight:800;margin-bottom:6px">🔄 تغيّر يومك؟ دع وقتي يعيد ترتيب خطتك</div>
+     <p class="muted" style="margin:0 0 10px">إذا تأخرت مهمة أو طرأ موعد جديد، سيعيد توزيع المهام غير المنجزة مع الحفاظ على الأولويات والوقت المتاح.</p>
+     <label for="adaptiveReason">ما الذي تغيّر؟ (اختياري)</label>
+     <textarea id="adaptiveReason" rows="2" maxlength="700" placeholder="مثلاً: لم أتمكن من إنجاز مهام اليوم، وغداً لدي موعد من 4 إلى 6 مساءً..."></textarea>
+     <div class="smart-actions" style="margin-top:10px"><button class="btn secondary" id="adaptivePlanBtn" onclick="createAdaptivePlan()">↻ أعد تنظيم خطتي</button><span class="smart-status" id="adaptiveStatus">سيحتفظ بالمهام المنجزة ويعيد جدولة المتبقي.</span></div>
+    </div>
+    <div id="smartPlanResult" aria-live="polite"></div>
+   </div>
+   <div class="task-list" id="lifeList"><div class="empty">ابدأ بإضافة مهامك وأهدافك لتنظيم حياتك.</div></div>
+   <div class="note">تُحفظ العناصر تلقائياً في متصفحك، ويمكنك تحديد ما أنجزته أو حذفه.</div>
+  </section>
+  <section class="panel" id="weeklyPlanner">
+   <div class="panel-head"><div><h3>📅 جدولي الأسبوعي</h3><div class="sub">اكتب خطة كل يوم، ثم حمّلها أو اطبعها</div></div><span class="tag">7 أيام</span></div>
+   <div class="form-grid" id="weeklyGrid"></div>
+   <div class="tool-actions"><button class="btn" onclick="downloadWeekly()">⬇ تحميل الجدول</button><button class="btn secondary" onclick="printWeekly()">🖨 طباعة الجدول</button><button class="btn secondary" onclick="clearWeekly()">مسح الجدول</button></div>
+   <div class="note">يُحفظ الجدول تلقائياً. التحميل ينشئ ملف HTML يمكنك فتحه وطباعته أو الاحتفاظ به.</div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>مهامك القادمة</h3><div class="sub">تابع واجباتك ومواعيدك من مكان واحد</div></div><button class="btn" onclick="openModal()">＋ إضافة مهمة</button></div>
+   <div class="task-list" id="taskList"></div>
+   <div class="progress-wrap"><div class="progress" id="progressBar"></div></div><div class="progress-label"><span>تقدمك اليوم</span><span id="progressText">0%</span></div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>استيراد من مدرستي</h3><div class="sub">انسخ الواجبات والاختبارات من المنصة وسنرتبها لك</div></div></div>
+   <div class="note" style="margin:0 0 10px">١) افتح منصة مدرستي وادخل صفحة «الواجبات» أو «الاختبارات». ٢) حدّد النص وانسخه. ٣) الصقه هنا. لا نطلب كلمة سر مدرستي ولا نسجّل الدخول نيابةً عنك.</div>
+   <textarea id="importText" rows="4" placeholder="الصق هنا نص الواجبات أو الاختبارات المنسوخ من مدرستي"></textarea>
+   <button class="btn teal" id="importBtn" style="width:100%;margin-top:10px" onclick="extractFromMadrasati()">✦ استخرج الواجبات والاختبارات</button>
+   <div id="importResult"></div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>نظرة على الأسبوع</h3><div class="sub">وزّع وقتك ولا تترك كل شيء لآخر لحظة</div></div><span class="tag">هذا الأسبوع</span></div>
+   <div class="week" id="week"></div>
+  </section>
+   <section class="panel" id="toolsPanel">
+   <div class="panel-head"><div><h3>🧰 أدوات مساعدة</h3><div class="sub">حاسبات سريعة تخدم دراستك، وتعمل بدون إنترنت</div></div></div>
+   <div class="tool-tabs" id="toolTabs"></div>
+   <div id="toolBody"></div>
+  </section>
+
+  <section class="panel page-hidden" id="profilePagePanel" data-page="profile">
+   <div class="panel-head"><div><h3>👤 الملف التعريفي</h3><div class="sub">خصص مساحة وقتي بمعلوماتك وأهدافك</div></div></div>
+   <div class="profile-card"><div class="profile-big-avatar" id="profileAvatar">م</div><div><strong id="profileDisplayName">مستخدم وقتي</strong><div class="sub" id="profileGoalPreview">خطط بذكاء وأنجز أهدافك</div></div></div>
+   <div class="profile-grid">
+    <div class="field"><label for="userName">الاسم المعروض</label><input id="userName" maxlength="40" placeholder="اكتب اسمك"></div>
+    <div class="field"><label for="userNickname">اللقب (اختياري)</label><input id="userNickname" maxlength="30" placeholder="مثلاً: أبو... "></div>
+    <div class="field full"><label for="userGoal">هدفي الرئيسي</label><input id="userGoal" maxlength="120" placeholder="مثلاً: التفوق الدراسي وتعلم البرمجة"></div>
+    <div class="field"><label for="userSchool">المدرسة / الجامعة (اختياري)</label><input id="userSchool" maxlength="80" placeholder="اسم الجهة التعليمية"></div>
+    <div class="field"><label for="userAbout">نبذة قصيرة (اختياري)</label><input id="userAbout" maxlength="140" placeholder="اكتب نبذة عن اهتماماتك"></div>
+   </div>
+   <button class="btn" style="margin-top:14px" onclick="saveUserProfile()">حفظ الملف التعريفي</button><div class="note" id="profileSavedMsg">بيانات الملف تحفظ على هذا المتصفح فقط.</div>
+  </section>
+  <section class="panel page-hidden" id="settingsPagePanel" data-page="settings">
+   <div class="panel-head"><div><h3>⚙ الإعدادات</h3><div class="sub">تحكم في لغة التطبيق ومظهره وبياناتك</div></div></div>
+   <section class="panel" id="cloudAccountCard" style="margin:0 0 16px;border:1px solid var(--line);background:var(--surface,rgba(255,255,255,.025))">
+    <div class="panel-head"><div><h3>☁️ حساب وَقْتي والمزامنة السحابية</h3><div class="sub">استخدم حسابك للوصول إلى مهامك وخططك من أكثر من جهاز.</div></div><span class="tag" id="cloudStateBadge">غير متصل</span></div>
+    <div id="cloudAuthForm">
+     <div class="form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="field"><label for="cloudEmail">البريد الإلكتروني</label><input id="cloudEmail" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com"></div>
+      <div class="field"><label for="cloudPassword">كلمة المرور</label><input id="cloudPassword" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="8 أحرف على الأقل"></div>
+     </div>
+     <div class="tool-actions" style="margin-top:12px"><button class="btn" id="cloudSignInBtn" type="button" onclick="waqtiCloudSignIn()">تسجيل الدخول</button><button class="btn secondary" id="cloudSignUpBtn" type="button" onclick="waqtiCloudSignUp()">إنشاء حساب</button></div>
+    </div>
+    <div id="cloudSignedIn" hidden>
+     <div class="note" style="margin:0 0 12px">الحساب: <strong id="cloudUserEmail"></strong><br>بياناتك المحلية لا تُرفع تلقائياً عند تسجيل الدخول. اختر المزامنة أو الاستعادة بنفسك أول مرة.</div>
+     <div class="tool-actions"><button class="btn teal" type="button" onclick="waqtiCloudSyncNow()">⬆ مزامنة هذا الجهاز إلى السحابة</button><button class="btn secondary" type="button" onclick="waqtiCloudRestore()">⬇ استعادة بيانات السحابة لهذا الجهاز</button><button class="btn secondary" type="button" onclick="waqtiCloudSignOut()">تسجيل الخروج</button></div>
+     <label class="settings-row" style="margin-top:12px;cursor:pointer"><span class="setting-copy"><strong>مزامنة تلقائية</strong><small>رفع التغييرات المحلية بعد حفظها ببضع ثوانٍ، عند تسجيل الدخول.</small></span><input id="cloudAutoSync" type="checkbox" style="width:20px;height:20px" onchange="waqtiSetAutoSync(this.checked)"></label>
+    </div>
+    <div class="note" id="cloudStatus" aria-live="polite">لإعداد المزامنة، أضف إعدادات Supabase الموضحة في ملف README.</div>
+   </section>
+   <div class="settings-row"><div class="setting-copy"><strong>🌐 لغة الواجهة</strong><small>تغيير لغة التنقل والملف والإعدادات</small></div><select id="appLanguage" onchange="saveAppSettings()"><option value="ar">العربية</option><option value="en">English</option></select></div>
+   <div class="settings-row"><div class="setting-copy"><strong>🎨 المظهر</strong><small>اختر الوضع المناسب لك</small></div><select id="appTheme" onchange="saveAppSettings()"><option value="dark">داكن</option><option value="light">فاتح</option></select></div>
+   <div class="settings-row"><div class="setting-copy"><strong>📆 بداية الأسبوع</strong><small>تحديد أول يوم في عرض الأسبوع</small></div><select id="weekStart" onchange="saveAppSettings()"><option value="0">الأحد</option><option value="1">الإثنين</option><option value="6">السبت</option></select></div>
+   <div class="settings-row"><div class="setting-copy"><strong>💾 نسخة احتياطية</strong><small>حمّل مهامك وأهدافك وجداولك وإعداداتك في ملف JSON</small></div><div class="row"><button class="btn secondary" onclick="exportBackup()">تصدير البيانات</button><label class="btn secondary" style="margin:0;cursor:pointer">استيراد<input type="file" id="backupFile" accept="application/json,.json" onchange="importBackup(event)" style="display:none"></label></div></div>
+   <div class="settings-row"><div class="setting-copy"><strong>🧹 إعادة ضبط البيانات</strong><small>حذف بيانات وقتي المحفوظة محلياً من هذا المتصفح</small></div><button class="danger-btn" onclick="resetWaqtiData()">إعادة ضبط التطبيق</button></div>
+   <div class="note">تبقى بياناتك محفوظة محلياً كنسخة أساسية. المزامنة السحابية اختيارية وتتطلب إعداد Supabase وربط حسابك؛ احتفظ بنسخة احتياطية دورية.</div>
+  </section>
+  <section class="panel page-hidden" id="intelligenceDashboard" data-page="insights">
+   <div class="panel-head"><div><h3>📊 لوحة ذكاء وَقْتي</h3><div class="sub">قراءة واضحة لتقدمك اعتماداً على بيانات مهامك المسجلة على هذا الجهاز</div></div><button class="btn secondary" onclick="renderIntelligenceDashboard()">تحديث التحليل ↻</button></div>
+   <div class="stats insight-stats" style="grid-template-columns:repeat(4,1fr)">
+    <div class="stat"><div class="stat-icon">✓</div><div><strong id="insDone">0</strong><small>مهام منجزة</small></div></div>
+    <div class="stat"><div class="stat-icon">◷</div><div><strong id="insMinutes">0</strong><small>دقائق مخططة للمنجز</small></div></div>
+    <div class="stat"><div class="stat-icon">⚑</div><div><strong id="insOverdue">0</strong><small>مهام متأخرة</small></div></div>
+    <div class="stat"><div class="stat-icon">✦</div><div><strong id="insRate">0%</strong><small>معدل الإنجاز الكلي</small></div></div>
+   </div>
+   <div class="main-grid" style="grid-template-columns:1.15fr .85fr;margin-top:14px">
+    <section class="panel"><div class="panel-head"><div><h3>إنجاز آخر 7 أيام</h3><div class="sub">عدد المهام التي سجلت اكتمالها في كل يوم</div></div></div><div id="insWeekBars" class="ins-bars"></div></section>
+    <section class="panel"><div class="panel-head"><div><h3>توزيع الأولويات</h3><div class="sub">المهام المفتوحة حسب مستوى الأهمية</div></div></div><div id="insPriority"></div></section>
+   </div>
+   <div class="main-grid" style="grid-template-columns:1fr 1fr">
+    <section class="panel"><div class="panel-head"><div><h3>مؤشر ضغط المهام</h3><div class="sub">استناداً إلى المواعيد والمهام المفتوحة</div></div></div><div id="insRisk" class="assistant-answer"></div></section>
+    <section class="panel"><div class="panel-head"><div><h3>رؤى واقتراحات</h3><div class="sub">توصيات آلية مبنية على بياناتك الحالية</div></div></div><div id="insSuggestions" class="ins-suggestions"></div></section>
+   </div>
+   <div class="note">تنبيه: التحليلات وصفية وليست تنبؤاً مؤكداً. لا يمكن تحديد أفضل وقت إنتاجية أو نمط طويل المدى دون تسجيل جلسات التركيز وبيانات كافية عبر الوقت.</div>
+  </section>
+ </main>
+ <aside>
+  <section class="ai-card">
+   <div class="ai-top"><div class="ai-spark">✧</div><div><h4>مساعد وقتي الذكي</h4><div class="sub" style="color:#c1c8e6">اقتراحات لتنظيم يومك</div></div></div>
+   <p>أضف مهامك ومواعيدك، وسأساعدك على ترتيب الأولويات واقتراح خطة عملية تناسب وقتك.</p>
+   <button class="btn teal" style="width:100%" onclick="generatePlan()">✦ أنشئ خطتي الذكية</button>
+   <div id="planAnswer"></div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>ملفي الدراسي</h3><div class="sub">اختر مرحلتك ليخصص التطبيق موادك</div></div></div>
+   <div class="form-grid">
+    <div class="field full"><label>المرحلة الدراسية</label><select id="pfStage" onchange="onProfileChange('stage')"></select></div>
+    <div class="field full"><label>الصف</label><select id="pfGrade" onchange="onProfileChange('grade')"></select></div>
+    <div class="field full" id="pfTrackField" style="display:none"><label>المسار (الثانوية)</label><select id="pfTrack" onchange="onProfileChange('track')"></select></div>
+    <div class="field full"><label>الفصل الدراسي</label><select id="pfTerm" onchange="onProfileChange('term')"><option value="1">الفصل الدراسي الأول</option><option value="2">الفصل الدراسي الثاني</option><option value="3">الفصل الدراسي الثالث</option></select></div>
+   </div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>كتبي ومقرراتي</h3><div class="sub" id="booksSub">مواد صفك الدراسي</div></div></div>
+   <div class="task-list" id="booksList"></div>
+   <a class="btn teal" style="margin-top:12px" href="https://ien.edu.sa" target="_blank" rel="noopener">فتح الكتب الرسمية في منصة عين</a>
+   <div class="note">الكتب الدراسية الرقمية متاحة مجاناً وبنسخها الرسمية في بوابة عين (ien.edu.sa) ومنصة مدرستي. قوائم المواد هنا للمساعدة في التنظيم وقد تختلف قليلاً حسب خطة مدرستك؛ يمكنك كتابة أي مادة أخرى يدوياً عند إضافة المهمة.</div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>🔔 التذكيرات</h3><div class="sub">لا تفوّت واجباً ولا اختباراً</div></div></div>
+   <div class="switch"><input type="checkbox" id="rmOn" onchange="onRemToggle()"><label for="rmOn" style="margin:0">إشعار يومي من المتصفح</label></div>
+   <div class="field"><label>وقت التذكير</label><input id="rmTime" type="time" onchange="onRemTime()"></div>
+   <div class="note" id="rmStatus"></div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>جلسة تركيز</h3><div class="sub">اختر المدة التي تناسبك وابدأ جلستك</div></div><span class="tag low">مؤقت التركيز</span></div>
+   <div class="focus">
+    <div class="timer-label" id="timerLabel">وقت التركيز — 25 دقيقة</div><div class="timer" id="timer">25:00</div>
+    <div class="focus-settings"><div><label for="focusMinutes">مدة التركيز بالدقائق</label><input id="focusMinutes" type="number" min="1" max="180" value="25" inputmode="numeric"></div><button class="btn secondary" type="button" onclick="applyFocusDuration()">تطبيق المدة</button></div>
+    <div class="focus-presets"><button type="button" onclick="setFocusPreset(15,this)">15 دقيقة</button><button type="button" class="active" onclick="setFocusPreset(25,this)">25 دقيقة</button><button type="button" onclick="setFocusPreset(45,this)">45 دقيقة</button><button type="button" onclick="setFocusPreset(60,this)">60 دقيقة</button><button type="button" onclick="setFocusPreset(90,this)">90 دقيقة</button></div>
+    <div class="timer-actions"><button class="btn" id="timerToggle" onclick="toggleTimer()">ابدأ</button><button class="btn secondary" onclick="resetTimer()">إعادة</button></div>
+    <div class="focus-hint" id="focusHint">يمكنك اختيار مدة من دقيقة إلى 180 دقيقة. تغيير المدة يعيد المؤقت.</div>
+   </div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>اسأل مساعدك</h3><div class="sub">مساعدة سريعة في ترتيب الوقت</div></div></div>
+   <textarea id="question" rows="3" placeholder="مثلاً: عندي اختبار بعد 3 أيام، كيف أوزع المذاكرة؟"></textarea>
+   <button class="btn secondary" style="width:100%;margin-top:10px" onclick="askAssistant()">إرسال السؤال</button>
+   <div id="assistantAnswer"></div>
+  </section>
+ </aside>
+</div>
+<footer>وقتي © 2026 — صُمّم ليمنح وقتك قيمة أكبر</footer>
+</div>
+
+<div class="modal" id="lifeModal">
+ <div class="modal-box"><h3>إضافة عنصر إلى خطتك</h3>
+  <div class="form-grid">
+   <div class="field full"><label>اسم المهمة أو الهدف</label><input id="lifeName" placeholder="مثلاً: ترتيب الغرفة أو إنهاء مشروع الموقع"></div>
+   <div class="field"><label>التصنيف</label><select id="lifeCategory"><option value="home">مهمة منزلية</option><option value="deferred">مهمة مؤجلة</option><option value="project">مشروع</option><option value="goal">هدف</option></select></div>
+   <div class="field"><label>الموعد (اختياري)</label><input id="lifeDate" type="date"></div>
+   <div class="field full"><label>تفاصيل أو خطوات</label><textarea id="lifeNote" rows="3" placeholder="اكتب التفاصيل أو الخطوة التالية"></textarea></div>
+  </div>
+  <div class="modal-actions"><button class="btn" onclick="saveLife()">حفظ</button><button class="btn secondary" onclick="closeLifeModal()">إلغاء</button></div>
+ </div>
+</div>
+<div class="modal" id="taskModal">
+ <div class="modal-box"><h3>إضافة مهمة جديدة</h3>
+  <div class="form-grid">
+   <div class="field full"><label>اسم المهمة</label><input id="taskName" placeholder="مثلاً: مذاكرة الرياضيات"></div>
+   <div class="field"><label>المادة / التصنيف</label><input id="taskCategory" list="subjectsList" placeholder="اختر مادة أو اكتب تصنيفاً"><datalist id="subjectsList"></datalist></div>
+   <div class="field"><label>تاريخ الاستحقاق</label><input id="taskDate" type="date"></div>
+   <div class="field"><label>المدة المتوقعة (دقيقة)</label><input id="taskDuration" type="number" min="5" value="45"></div>
+   <div class="field"><label>الأولوية</label><select id="taskPriority"><option value="high">عالية</option><option value="medium" selected>متوسطة</option><option value="low">منخفضة</option></select></div>
+   <div class="field full"><label>النوع</label><select id="taskType"><option value="task">مهمة</option><option value="homework">واجب</option><option value="exam">اختبار</option></select></div>
+   <div class="field full"><label>ملاحظات / تفاصيل الواجب</label><textarea id="taskNote" rows="3" placeholder="مثلاً: صفحة 45 تمارين 1-5"></textarea></div>
+  </div>
+  <div class="modal-actions"><button class="btn" onclick="saveTask()">حفظ المهمة</button><button class="btn secondary" onclick="closeModal()">إلغاء</button></div>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let today=new Date(); const localDate=d=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+let tasks=[];try{tasks=JSON.parse(localStorage.getItem('waqti_tasks')||'[]');if(!Array.isArray(tasks))tasks=[]}catch(e){tasks=[]}
+if(!tasks.length){tasks=[];}
+
+function saveData(){try{localStorage.setItem('waqti_tasks',JSON.stringify(tasks))}catch(e){}}
+const STUDY_DEFAULTS={
+ qudrat:['التأسيس الكمي','تدريبات الكمي','مراجعة الأخطاء الكمية','التأسيس اللفظي','تدريبات اللفظي','مراجعة الأخطاء اللفظية','اختبار تجريبي شامل'],
+ tahsili:['الرياضيات — مراجعة المفاهيم والقوانين','الفيزياء — مراجعة المفاهيم والمسائل','الكيمياء — مراجعة المفاهيم والمعادلات','الأحياء — مراجعة المفاهيم والمصطلحات','حل أسئلة شاملة','مراجعة الأخطاء والاختبارات التجريبية'],
+ step:['القواعد Grammar','المفردات Vocabulary','فهم المقروء Reading','فهم المسموع Listening','التدرب على نماذج STEP','مراجعة الأخطاء وتطوير نقاط الضعف']
+};
+let studyState={};try{studyState=JSON.parse(localStorage.getItem('waqti_study')||'{}')||{}}catch(e){}
+let activeStudy='qudrat';
+function showStudy(key,btn){
+ activeStudy=key;
+ document.querySelectorAll('#studyTabs button').forEach(b=>{b.classList.remove('on');b.classList.add('secondary')});
+ if(btn){btn.classList.add('on');btn.classList.remove('secondary')}
+ renderStudy();
+}
+function renderStudy(){
+ const items=studyState[activeStudy]||STUDY_DEFAULTS[activeStudy].map((name,i)=>({id:i,name,done:false}));
+ studyState[activeStudy]=items;saveStudy();
+ const done=items.filter(x=>x.done).length,pct=items.length?Math.round(done/items.length*100):0;
+ $('studyProgress').innerHTML=`<span>الإنجاز: ${done} من ${items.length}</span><b>${pct}%</b>`;
+ $('studyBar').style.width=pct+'%';
+ const box=$('studyChecklist');box.innerHTML='';
+ items.forEach(item=>{
+  const row=document.createElement('div');row.className='task'+(item.done?' done':'');
+  const check=document.createElement('input');check.type='checkbox';check.className='check';check.checked=!!item.done;check.onchange=()=>{item.done=check.checked;saveStudy();renderStudy()};
+  const title=document.createElement('div');title.className='task-info';const name=document.createElement('div');name.className='task-title';name.textContent=item.name;title.appendChild(name);
+  row.append(check,title);box.appendChild(row);
+ });
+}
+function saveStudy(){try{localStorage.setItem('waqti_study',JSON.stringify(studyState))}catch(e){}}
+
+function render(){
+ const list=$('taskList'); const sorted=[...tasks].sort((a,b)=>(a.done-b.done)||a.date.localeCompare(b.date)||({high:0,medium:1,low:2}[a.priority]-{high:0,medium:1,low:2}[b.priority]));
+ list.innerHTML=sorted.length?'':'<div class="empty">لا توجد مهام حالياً. أضف أول مهمة وابدأ التخطيط ✨</div>';
+ sorted.forEach(t=>{let el=document.createElement('div');el.className='task'+(t.done?' done':'');el.innerHTML=`<input class="check" type="checkbox" ${t.done?'checked':''} aria-label="إنجاز المهمة"><div class="task-info"><div class="task-title"></div><div class="task-meta"></div><div class="task-note"></div></div><span class="tag ${t.priority}">${t.priority==='high'?'عالية':t.priority==='medium'?'متوسطة':'منخفضة'}</span><button title="حذف" style="background:none;color:#8291ad;font-size:18px;padding:4px" aria-label="حذف">×</button>`;el.querySelector('.task-title').textContent=t.name;el.querySelector('.task-meta').textContent=`${t.type==='exam'?'اختبار • ':t.type==='homework'?'واجب • ':''}${t.category||'عام'} • ${t.date} • ${t.duration} دقيقة${t.source==='madrasati'?' • من مدرستي':''}`;el.querySelector('.task-note').textContent=t.note||'';if(!t.note)el.querySelector('.task-note').remove();el.querySelector('.check').onchange=()=>toggleDone(t);el.querySelector('button').onclick=()=>{tasks=tasks.filter(x=>x.id!==t.id);saveData();render()};list.appendChild(el)});
+ const done=tasks.filter(t=>t.done).length, total=tasks.length, pct=total?Math.round(done/total*100):0;
+ $('totalTasks').textContent=total;$('doneTasks').textContent=done;$('remainingTasks').textContent=total-done;$('completion').textContent=pct+'%';$('progressBar').style.width=pct+'%';$('progressText').textContent=pct+'%';
+ renderStreak();renderBanner();
+}
+function openModal(cat){$('taskModal').classList.add('show');$('taskType').value='task';$('taskNote').value='';$('taskCategory').value=typeof cat==='string'?cat:'';$('taskDate').value=localDate(today);$('taskName').focus()}
+function closeModal(){$('taskModal').classList.remove('show')}
+document.addEventListener('keydown',e=>{if(!$('taskModal').classList.contains('show'))return;if(e.key==='Escape')closeModal();if(e.key==='Enter'&&e.target.tagName==='INPUT')saveTask()});
+$('taskModal').addEventListener('click',e=>{if(e.target.id==='taskModal')closeModal()});
+function saveTask(){let name=$('taskName').value.trim();if(!name){$('taskName').focus();return}tasks.push({id:Date.now(),name,category:$('taskCategory').value.trim()||'عام',date:$('taskDate').value||localDate(today),duration:Math.max(5,Number($('taskDuration').value)||45),priority:$('taskPriority').value,type:$('taskType').value,note:$('taskNote').value.trim().slice(0,1000),done:false});saveData();render();closeModal();$('taskName').value='';$('taskCategory').value='';$('taskNote').value=''}
+function generatePlan(){
+ let pending=tasks.filter(t=>!t.done).sort((a,b)=>({high:0,medium:1,low:2}[a.priority]-{high:0,medium:1,low:2}[b.priority])||a.date.localeCompare(b.date));
+ let out;if(!pending.length)out='أحسنت! لا توجد مهام متبقية. استثمر وقتك في مراجعة خفيفة أو خذ استراحة مستحقة.';
+ else {let total=pending.reduce((s,t)=>s+t.duration,0);out='هذه خطة مقترحة بناءً على أولوياتك:\n\n'+pending.map((t,i)=>`${i+1}. ${t.name} — ${t.duration} دقيقة (${t.priority==='high'?'أولوية عالية':t.priority==='medium'?'أولوية متوسطة':'أولوية منخفضة'})`).join('\n')+`\n\nالوقت الإجمالي: ${total} دقيقة تقريباً.\nابدأ بالمهمة الأعلى أولوية، وخذ استراحة قصيرة بين الجلسات. إذا كان الوقت المتاح أقل، وزّع المهام على أكثر من يوم.`}
+ $('planAnswer').innerHTML='';let div=document.createElement('div');div.className='assistant-answer';div.textContent=out;$('planAnswer').appendChild(div)
+}
+async function askAssistant(){
+ let q=$('question').value.trim();if(!q)return;
+ const btn=document.querySelector('button[onclick="askAssistant()"]');
+ if(btn.disabled)return;btn.disabled=true;
+ const box=$('assistantAnswer');box.innerHTML='';
+ const loading=document.createElement('div');loading.className='assistant-answer';loading.textContent='جاري التفكير في أفضل إجابة...';box.appendChild(loading);
+ const context=tasks.map(t=>({task:t.name,category:t.category,dueDate:t.date,durationMinutes:t.duration,priority:t.priority,completed:t.done}));
+ try{
+  let res;
+  try{res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,tasks:context,today:localDate(today),profile:{label:profileLabel(),term:profile.term,subjects:subjectsFor()}})})}
+  catch(netErr){throw new Error('تعذر الوصول إلى الخادم. تأكد من اتصالك بالإنترنت ومن أن التطبيق منشور على Vercel (الملف لا يعمل عند فتحه مباشرة من الجهاز).')}
+  let data={};try{data=await res.json()}catch(e){}
+  if(!res.ok)throw new Error(data.error||('تعذر الاتصال بالمساعد (رمز '+res.status+')'));
+  loading.textContent=data.answer||'لم أتمكن من إنشاء إجابة. حاول مرة أخرى.';
+ }catch(err){
+  loading.textContent=err.message;
+ }finally{btn.disabled=false}
+}
+
+/* ===== المراحل الدراسية والمواد (المنهج السعودي) ===== */
+const STAGES={
+ kg:{name:'رياض الأطفال',grades:['المستوى الأول','المستوى الثاني','المستوى الثالث']},
+ pri:{name:'المرحلة الابتدائية',grades:['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي']},
+ mid:{name:'المرحلة المتوسطة',grades:['الأول المتوسط','الثاني المتوسط','الثالث المتوسط']},
+ sec:{name:'المرحلة الثانوية',grades:['الأول الثانوي (السنة المشتركة)','الثاني الثانوي','الثالث الثانوي']}
+};
+const TRACKS={general:'المسار العام',cs:'علوم الحاسب والهندسة',health:'الصحة والحياة',biz:'إدارة الأعمال',sharia:'المسار الشرعي'};
+const SEC_BASE=['التوحيد','التفسير','الكفايات اللغوية','اللغة الإنجليزية','الرياضيات'];
+const SUBJ={
+ kg:['الدين والقيم','اللغة العربية','الرياضيات','العلوم','الفنون والمهارات الحياتية'],
+ priLow:['الدراسات الإسلامية','لغتي الجميلة','الرياضيات','العلوم','اللغة الإنجليزية','المهارات الحياتية','التربية الفنية'],
+ priHigh:['الدراسات الإسلامية','لغتي الجميلة','الرياضيات','العلوم','اللغة الإنجليزية','تجويد القرآن','المهارات الرقمية','الدراسات الاجتماعية','التربية الفنية','المهارات الحياتية'],
+ mid:['الدراسات الإسلامية','لغتي الخالدة','الرياضيات','العلوم','اللغة الإنجليزية','تجويد القرآن','المهارات الرقمية','الدراسات الاجتماعية','التربية الفنية','المهارات الحياتية'],
+ sec1:['التوحيد','التفسير','الكفايات اللغوية','اللغة الإنجليزية','الرياضيات','الأحياء','الكيمياء','الفيزياء','التقنية الرقمية','التفكير الناقد','اللياقة والثقافة الصحية','الدراسات الاجتماعية','الفنون'],
+ general:[...SEC_BASE,'الأحياء','الكيمياء','الفيزياء'],
+ cs:[...SEC_BASE,'الفيزياء','علم البيانات','الأمن السيبراني','التصميم الهندسي'],
+ health:[...SEC_BASE,'الأحياء','الكيمياء','أنظمة جسم الإنسان','التصميم الهندسي'],
+ biz:[...SEC_BASE,'مبادئ الاقتصاد','القانون','الدراسات الاجتماعية'],
+ sharia:[...SEC_BASE,'القانون','القراءات','الدراسات الاجتماعية']
+};
+let profile={stage:'',grade:'',track:'',term:'1'};
+try{const p=JSON.parse(localStorage.getItem('waqti_profile')||'{}');if(p&&typeof p==='object')profile={...profile,...p}}catch(e){}
+function saveProfile(){try{localStorage.setItem('waqti_profile',JSON.stringify(profile))}catch(e){}}
+function subjectsFor(){
+ const st=profile.stage,g=Number(profile.grade);
+ if(!st||profile.grade==='')return [];
+ if(st==='kg')return SUBJ.kg;
+ if(st==='pri')return g<=2?SUBJ.priLow:SUBJ.priHigh;
+ if(st==='mid')return g===2?[...SUBJ.mid,'التفكير الناقد','الحاسب الآلي']:SUBJ.mid;
+ if(st==='sec'){if(g===0)return SUBJ.sec1;return SUBJ[profile.track]||SEC_BASE}
+ return [];
+}
+function profileLabel(){
+ if(!profile.stage||profile.grade==='')return '';
+ let l=STAGES[profile.stage].name+' — '+STAGES[profile.stage].grades[Number(profile.grade)];
+ if(profile.stage==='sec'&&Number(profile.grade)>0&&profile.track)l+=' — '+TRACKS[profile.track];
+ return l;
+}
+function opts(el,items,val,ph){el.innerHTML='';if(ph){const o=document.createElement('option');o.value='';o.textContent=ph;el.appendChild(o)}items.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;el.appendChild(o)});el.value=val}
+function renderProfile(){
+ opts($('pfStage'),Object.entries(STAGES).map(([k,v])=>[k,v.name]),profile.stage,'اختر المرحلة');
+ const grades=profile.stage?STAGES[profile.stage].grades.map((t,i)=>[String(i),t]):[];
+ opts($('pfGrade'),grades,String(profile.grade),'اختر الصف');
+ const showTrack=profile.stage==='sec'&&Number(profile.grade)>0&&profile.grade!=='';
+ $('pfTrackField').style.display=showTrack?'':'none';
+ opts($('pfTrack'),Object.entries(TRACKS),profile.track,'اختر المسار');
+ $('pfTerm').value=profile.term;
+ renderBooks();
+}
+function onProfileChange(what){
+ if(what==='stage'){profile.stage=$('pfStage').value;profile.grade='';profile.track=''}
+ if(what==='grade'){profile.grade=$('pfGrade').value;if(Number(profile.grade)===0)profile.track=''}
+ if(what==='track')profile.track=$('pfTrack').value;
+ if(what==='term')profile.term=$('pfTerm').value;
+ saveProfile();renderProfile();
+}
+function renderBooks(){
+ const list=$('booksList'),subs=subjectsFor();
+ $('booksSub').textContent=profileLabel()?profileLabel()+' — الفصل '+['الأول','الثاني','الثالث'][Number(profile.term)-1]:'اختر مرحلتك وصفك أولاً';
+ list.innerHTML='';
+ if(!subs.length){list.innerHTML='<div class="empty">اختر المرحلة والصف من «ملفي الدراسي» لتظهر موادك وكتبك.</div>';}
+ else if(profile.stage==='sec'&&Number(profile.grade)>0&&!profile.track){const n=document.createElement('div');n.className='note';n.style.marginTop='0';n.textContent='اختر مسارك لتظهر موادك التخصصية. المعروض الآن المواد المشتركة فقط.';list.appendChild(n)}
+ subs.forEach(name=>{const row=document.createElement('div');row.className='subject';const sp=document.createElement('span');sp.textContent='📘 '+name;const b=document.createElement('button');b.textContent='＋ مهمة';b.onclick=()=>openModal(name);row.appendChild(sp);row.appendChild(b);list.appendChild(row)});
+ const dl=$('subjectsList');dl.innerHTML='';subs.forEach(n=>{const o=document.createElement('option');o.value=n;dl.appendChild(o)});
+}
+
+/* ===== الستريك ===== */
+let days=[];try{days=JSON.parse(localStorage.getItem('waqti_days')||'[]');if(!Array.isArray(days))days=[]}catch(e){days=[]}
+function saveDays(){try{localStorage.setItem('waqti_days',JSON.stringify(days))}catch(e){}}
+function parseD(iso){const [y,m,d]=String(iso).split('-').map(Number);return new Date(y,(m||1)-1,d||1)}
+function addDays(iso,n){const d=parseD(iso);d.setDate(d.getDate()+n);return localDate(d)}
+function dayDiff(iso){return Math.round((parseD(iso)-parseD(localDate(today)))/864e5)}
+function streakInfo(){
+ const set=new Set(days),t=localDate(today);let cur=0,c=set.has(t)?t:addDays(t,-1);
+ while(set.has(c)){cur++;c=addDays(c,-1)}
+ let best=0,run=0,prev=null;[...set].sort().forEach(x=>{run=(prev&&addDays(prev,1)===x)?run+1:1;if(run>best)best=run;prev=x});
+ return {cur,best,todayDone:set.has(t)};
+}
+function renderStreak(){
+ const i=streakInfo();
+ $('streakChip').textContent='🔥 '+i.cur+(i.cur===1?' يوم':' أيام');
+ $('streakHint').textContent=i.todayDone?'ستريك اليوم محفوظ ✅ • أفضل ستريك: '+i.best:(i.cur>0?'أنجز مهمة واحدة اليوم لتحافظ على ستريك '+i.cur+' 🔥':'أنجز مهمة اليوم وابدأ ستريكك 🔥');
+ renderWeek();
+ renderIntelligenceDashboard();
+}
+function toggleDone(t){
+ t.done=!t.done;const d=localDate(today);
+ if(t.done){t.doneAt=d;if(!days.includes(d)){days.push(d);saveDays()}}
+ else{const was=t.doneAt;t.doneAt=null;if(was&&!tasks.some(x=>x!==t&&x.done&&x.doneAt===was)){days=days.filter(x=>x!==was);saveDays()}}
+ saveData();render();
+}
+
+/* ===== المذكرة السريعة ===== */
+function saveQuickNote(){
+ const text=$('nqText').value.trim();if(!text){$('nqText').focus();return}
+ const first=text.split('\n')[0].slice(0,60);
+ tasks.push({id:Date.now(),name:first,category:$('nqSubject').value.trim()||'عام',date:$('nqDate').value||localDate(today),duration:30,priority:$('nqType').value==='exam'?'high':'medium',type:$('nqType').value,note:text.length>first.length?text.slice(0,1000):'',done:false});
+ saveData();render();$('nqText').value='';$('nqSubject').value='';$('nqDate').value='';
+}
+
+/* ===== التذكيرات ===== */
+let rem={on:false,time:'20:00',lastDay:''};
+try{rem={...rem,...JSON.parse(localStorage.getItem('waqti_reminder')||'{}')}}catch(e){}
+function saveRem(){try{localStorage.setItem('waqti_reminder',JSON.stringify(rem))}catch(e){}}
+let bannerDismissed=false;
+function names(list){return list.slice(0,3).map(t=>t.name).join('، ')+(list.length>3?' …':'')}
+function reminderSummary(){
+ const pend=tasks.filter(t=>!t.done),L=[];
+ const over=pend.filter(t=>dayDiff(t.date)<0),td=pend.filter(t=>dayDiff(t.date)===0);
+ const ex=pend.filter(t=>t.type==='exam'&&dayDiff(t.date)>0&&dayDiff(t.date)<=3);
+ const hw=pend.filter(t=>t.type==='homework'&&dayDiff(t.date)===1);
+ if(ex.length)L.push('📝 اختبارات قريبة: '+names(ex));
+ if(over.length)L.push('⚠️ متأخرة ('+over.length+'): '+names(over));
+ if(td.length)L.push('📌 اليوم ('+td.length+'): '+names(td));
+ if(hw.length)L.push('📚 واجبات تُسلَّم غداً: '+names(hw));
+ return {lines:L,count:over.length+td.length+ex.length+hw.length};
+}
+function renderBanner(){
+ const el=$('reminderBanner'),r=reminderSummary();
+ if(bannerDismissed||!r.count){el.style.display='none';return}
+ el.innerHTML='';const box=document.createElement('div');const h=document.createElement('b');h.textContent='أهلاً بعودتك! عندك أشياء تنتظرك';box.appendChild(h);
+ r.lines.forEach(l=>{const d=document.createElement('div');d.textContent=l;box.appendChild(d)});
+ const x=document.createElement('button');x.textContent='إخفاء';x.onclick=()=>{bannerDismissed=true;el.style.display='none'};
+ el.appendChild(box);el.appendChild(x);el.style.display='flex';
+}
+async function notify(title,body){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.showNotification(title,{body,icon:'icon.svg',badge:'icon.svg',dir:'rtl',lang:'ar',tag:'waqti-reminder'});return}}catch(e){}
+ try{new Notification(title,{body,icon:'icon.svg',dir:'rtl',lang:'ar'})}catch(e){}
+}
+function renderReminderUI(){
+ $('rmOn').checked=!!rem.on;$('rmTime').value=rem.time;
+ let st='عند فتح التطبيق يظهر لك تنبيه بالمتأخر وما يستحق اليوم والاختبارات القريبة.';
+ if(!('Notification' in window))st+=' متصفحك لا يدعم الإشعارات.';
+ else if(Notification.permission==='denied')st+=' الإشعارات محجوبة من إعدادات المتصفح؛ فعّلها من إعدادات الموقع.';
+ else st+=' الإشعار اليومي يصل في الوقت المحدد بشرط أن يكون التطبيق مفتوحاً (ولو في الخلفية). الإشعار والتطبيق مغلق تماماً يحتاج خدمة دفع من الخادم ولم تُفعَّل بعد.';
+ $('rmStatus').textContent=st;
+}
+async function onRemToggle(){
+ const on=$('rmOn').checked;
+ if(on){
+  if(!('Notification' in window)){rem.on=false}
+  else{let perm=Notification.permission;if(perm==='default')perm=await Notification.requestPermission();rem.on=perm==='granted'}
+ }else rem.on=false;
+ saveRem();renderReminderUI();
+ if(rem.on)notify('وقتي','تم تفعيل التذكير اليومي ✅');
+}
+function onRemTime(){rem.time=$('rmTime').value||'20:00';saveRem()}
+setInterval(()=>{
+ if(!rem.on)return;const d=new Date();
+ const hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),day=localDate(d);
+ if(hm>=rem.time&&rem.lastDay!==day){rem.lastDay=day;saveRem();const r=reminderSummary();if(r.count&&document.hidden)notify('وقتي — تذكير',r.lines.join('\n'))}
+},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){today=new Date();bannerDismissed=false;render();renderWeek()}});
+
+/* ===== الاستيراد من مدرستي ===== */
+let importItems=[];
+const TYPE_AR={homework:'واجب',exam:'اختبار',task:'مهمة'};
+async function extractFromMadrasati(){
+ const text=$('importText').value.trim();if(text.length<5){$('importText').focus();return}
+ const btn=$('importBtn'),out=$('importResult');if(btn.disabled)return;btn.disabled=true;
+ out.innerHTML='';const msg=document.createElement('div');msg.className='assistant-answer';msg.textContent='جاري قراءة النص واستخراج الواجبات والاختبارات...';out.appendChild(msg);
+ try{
+  let res;try{res=await fetch('/api/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,today:localDate(today)})})}
+  catch(e){throw new Error('تعذر الوصول إلى الخادم. تأكد من الاتصال ومن نشر التطبيق على Vercel.')}
+  let data={};try{data=await res.json()}catch(e){}
+  if(!res.ok)throw new Error(data.error||('تعذر الاستيراد (رمز '+res.status+')'));
+  importItems=(data.items||[]).map(i=>({...i,pick:true}));
+  renderImport();
+ }catch(err){out.innerHTML='';const m=document.createElement('div');m.className='assistant-answer';m.textContent=err.message;out.appendChild(m)}
+ finally{btn.disabled=false}
+}
+function renderImport(){
+ const out=$('importResult');out.innerHTML='';
+ if(!importItems.length){const m=document.createElement('div');m.className='assistant-answer';m.textContent='ما وجدت واجبات أو اختبارات في النص. تأكد أنك نسخت صفحة الواجبات أو الاختبارات.';out.appendChild(m);return}
+ const hint=document.createElement('div');hint.className='note';hint.textContent='راجع النتائج قبل الإضافة (الاستخراج آلي وقد يخطئ). عدّل التاريخ إن لزم. الواجبات بدون موعد تأخذ تاريخ اليوم.';out.appendChild(hint);
+ importItems.forEach((it,i)=>{
+  const row=document.createElement('div');row.className='import-item';
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=it.pick;cb.onchange=()=>{it.pick=cb.checked};
+  const info=document.createElement('div');info.textContent=TYPE_AR[it.type]+' • '+(it.subject||'عام')+' — '+it.title;
+  const dt=document.createElement('input');dt.type='date';dt.value=it.dueDate||'';dt.onchange=()=>{it.dueDate=dt.value};
+  row.appendChild(cb);row.appendChild(info);row.appendChild(dt);out.appendChild(row);
+ });
+ const add=document.createElement('button');add.className='btn';add.style.cssText='width:100%;margin-top:12px';add.textContent='إضافة المحدد إلى مهامي';add.onclick=addImported;out.appendChild(add);
+}
+function addImported(){
+ let n=0,skipped=0;
+ importItems.filter(i=>i.pick).forEach((it,k)=>{
+  const date=it.dueDate||localDate(today);
+  if(tasks.some(t=>t.name===it.title&&t.date===date&&t.source==='madrasati')){skipped++;return}
+  tasks.push({id:Date.now()+k,name:it.title,category:it.subject||'عام',date,duration:45,priority:it.type==='exam'?'high':'medium',type:it.type,note:it.dueDate?'':'لم يُحدَّد موعد التسليم في النص — راجعه في مدرستي.',done:false,source:'madrasati'});n++;
+ });
+ saveData();render();importItems=[];$('importText').value='';
+ const out=$('importResult');out.innerHTML='';const m=document.createElement('div');m.className='assistant-answer';m.textContent='تمت إضافة '+n+' عنصر'+(skipped?' (وتجاهلنا '+skipped+' مكرر)':'')+' ✅';out.appendChild(m);
+}
+
+/* ===== أدوات مساعدة ===== */
+const GRADES={5:{'A+':5,'A':4.75,'B+':4.5,'B':4,'C+':3.5,'C':3,'D+':2.5,'D':2,'F':1},4:{'A+':4,'A':3.75,'B+':3.5,'B':3,'C+':2.5,'C':2,'D+':1.5,'D':1,'F':0}};
+const TOOL_LIST=[['gpa','المعدل التراكمي'],['final','الدرجة المطلوبة'],['hijri','هجري ⇄ ميلادي'],['count','العدّ التنازلي'],['plan','خطة المراجعة'],['words','عدّاد الكلمات'],['edit','محرر النصوص']];
+const TOOL_HTML={
+ gpa:`<div class="field"><label>سلم المعدل</label><select id="gpaScale" onchange="gpaRender()"><option value="5">من 5</option><option value="4">من 4</option></select></div><div style="margin-top:12px" id="gpaRows"></div><div class="tool-actions"><button class="btn secondary" onclick="gpaAdd()">＋ إضافة مادة</button><button class="btn" onclick="calcGpa()">احسب</button></div><div class="form-grid" style="margin-top:12px"><div class="field"><label>معدلك السابق (اختياري)</label><input id="gpaPrev" type="number" step="0.01" min="0" max="5"></div><div class="field"><label>ساعاتك السابقة (اختياري)</label><input id="gpaPrevHrs" type="number" min="0"></div></div><div class="note">سلم الدرجات يختلف من جامعة لأخرى؛ هذا السلم الشائع. تأكد من سلم جامعتك.</div>`,
+ final:`<div class="form-grid"><div class="field"><label>درجة أعمالك حتى الآن</label><input id="fnEarned" type="number" min="0" step="0.01"></div><div class="field"><label>الدرجة النهائية للمادة</label><input id="fnTotal" type="number" min="1" value="100"></div><div class="field"><label>درجة الاختبار النهائي من</label><input id="fnFinalMax" type="number" min="1" value="40"></div><div class="field"><label>الدرجة التي تريدها</label><input id="fnTarget" type="number" min="1" value="90"></div></div><div class="tool-actions"><button class="btn" onclick="calcFinal()">احسب</button></div>`,
+ hijri:`<div class="form-grid"><div class="field full"><label>من الميلادي إلى الهجري</label><input id="hjG" type="date"></div></div><div class="tool-actions"><button class="btn" onclick="gToH()">حوّل</button></div><div class="form-grid" style="margin-top:16px"><div class="field full"><label>من الهجري إلى الميلادي (سنة / شهر / يوم)</label><div class="row"><input id="hjY" type="number" placeholder="1448" min="1300" max="1600"><input id="hjM" type="number" placeholder="شهر" min="1" max="12"><input id="hjD" type="number" placeholder="يوم" min="1" max="30"></div></div></div><div class="tool-actions"><button class="btn" onclick="hToG()">حوّل</button></div>`,
+ count:`<div class="field"><label>التاريخ المستهدف (اختبار، إجازة...)</label><input id="cdDate" type="date" oninput="calcCount()"></div>`,
+ plan:`<div class="form-grid"><div class="field"><label>عدد الصفحات / الدروس</label><input id="plTotal" type="number" min="1"></div><div class="field"><label>موعد الاختبار</label><input id="plDate" type="date"></div><div class="field full"><label>أيام راحة تستثنيها (اختياري)</label><input id="plOff" type="number" min="0" value="0"></div></div><div class="tool-actions"><button class="btn" onclick="calcPlan()">احسب</button></div>`,
+ edit:`<textarea id="txText" rows="8" placeholder="اكتب نصك أو الصقه هنا ثم اختر العملية" oninput="txStats()"></textarea><div class="note" id="txStats" style="margin:6px 0 10px"></div><div class="tool-tabs" style="margin:0 0 8px"><button class="btn secondary" onclick="txApply('trim')">تنظيف المسافات</button><button class="btn secondary" onclick="txApply('noEmpty')">حذف الأسطر الفارغة</button><button class="btn secondary" onclick="txApply('noTashkeel')">حذف التشكيل</button><button class="btn secondary" onclick="txApply('noTatweel')">حذف التطويل</button></div><div class="tool-tabs" style="margin:0 0 8px"><button class="btn secondary" onclick="txApply('dedupe')">حذف الأسطر المكررة</button><button class="btn secondary" onclick="txApply('sort')">ترتيب أبجدي</button><button class="btn secondary" onclick="txApply('reverse')">عكس الترتيب</button></div><div class="tool-tabs" style="margin:0 0 12px"><button class="btn secondary" onclick="txApply('upper')">ABC</button><button class="btn secondary" onclick="txApply('lower')">abc</button><button class="btn secondary" onclick="txApply('title')">Abc</button><button class="btn secondary" onclick="txApply('toAr')">أرقام عربية ١٢٣</button><button class="btn secondary" onclick="txApply('toEn')">أرقام إنجليزية 123</button></div><div class="form-grid"><div class="field"><label>بحث عن</label><input id="txFind"></div><div class="field"><label>استبدال بـ</label><input id="txRepl"></div></div><div class="switch" style="margin-top:10px"><input type="checkbox" id="txCase"><label for="txCase" style="margin:0">مطابقة حالة الأحرف (للإنجليزية)</label></div><div class="tool-actions"><button class="btn secondary" onclick="txReplace()">استبدال الكل</button><button class="btn secondary" onclick="txUndo()">↶ تراجع</button><button class="btn secondary" onclick="txCopy()">نسخ</button><button class="btn secondary" onclick="txDownload()">تنزيل .txt</button><button class="btn secondary" onclick="txClear()">مسح</button></div>`,
+ words:`<textarea id="wcText" rows="6" placeholder="اكتب أو الصق نصك هنا" oninput="calcWords()"></textarea>`
+};
+let gpaRows=[{name:'',hours:3,grade:'A'}],curTool='gpa';
+function toolOut(text){let o=$('toolOut');if(!o){o=document.createElement('div');o.id='toolOut';$('toolBody').appendChild(o)}o.innerHTML='';const d=document.createElement('div');d.className='assistant-answer';d.textContent=text;o.appendChild(d)}
+function showTool(k){
+ curTool=k;txHist=[];$('toolBody').innerHTML=TOOL_HTML[k];$('toolTabs').innerHTML='';
+ TOOL_LIST.forEach(([key,name])=>{const b=document.createElement('button');b.className='btn secondary'+(key===k?' on':'');b.textContent=name;b.onclick=()=>showTool(key);$('toolTabs').appendChild(b)});
+ if(k==='gpa')gpaRender();if(k==='count')calcCount();if(k==='edit')txStats();
+}
+function gpaRender(){
+ const box=$('gpaRows');if(!box)return;box.innerHTML='';const g=GRADES[$('gpaScale').value];
+ gpaRows.forEach((r,i)=>{
+  const row=document.createElement('div');row.className='gpa-row';
+  const n=document.createElement('input');n.placeholder='اسم المادة';n.value=r.name;n.oninput=()=>{r.name=n.value};
+  const h=document.createElement('input');h.type='number';h.min='1';h.value=r.hours;h.oninput=()=>{r.hours=Number(h.value)};
+  const sel=document.createElement('select');Object.keys(g).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o)});sel.value=r.grade;sel.onchange=()=>{r.grade=sel.value};
+  const x=document.createElement('button');x.textContent='×';x.onclick=()=>{gpaRows.splice(i,1);gpaRender()};
+  row.appendChild(n);row.appendChild(h);row.appendChild(sel);row.appendChild(x);box.appendChild(row);
+ });
+}
+function gpaAdd(){gpaRows.push({name:'',hours:3,grade:'A'});gpaRender()}
+function calcGpa(){
+ const g=GRADES[$('gpaScale').value];let pts=0,hrs=0;
+ gpaRows.forEach(r=>{const h=Number(r.hours);if(h>0&&g[r.grade]!==undefined){pts+=h*g[r.grade];hrs+=h}});
+ if(!hrs){toolOut('أضف مادة واحدة على الأقل بعدد ساعات صحيح.');return}
+ const sem=pts/hrs;let t='معدل الفصل: '+sem.toFixed(2)+' (من '+$('gpaScale').value+') — '+hrs+' ساعة';
+ const pg=Number($('gpaPrev').value),ph=Number($('gpaPrevHrs').value);
+ if(pg>0&&ph>0)t+='\nالمعدل التراكمي بعد هذا الفصل: '+((pg*ph+pts)/(ph+hrs)).toFixed(2);
+ toolOut(t);
+}
+function calcFinal(){
+ const e=Number($('fnEarned').value),tot=Number($('fnTotal').value),fm=Number($('fnFinalMax').value),tg=Number($('fnTarget').value);
+ if(!(tot>0&&fm>0&&tg>0)||$('fnEarned').value===''){toolOut('عبّئ كل الخانات بأرقام صحيحة.');return}
+ const need=tg-e;
+ if(need<=0)toolOut('أعمالك وحدها تكفي للوصول إلى '+tg+' من '+tot+'. 🎉');
+ else if(need>fm)toolOut('تحتاج '+need.toFixed(2)+' من '+fm+' في النهائي، وهذا أكثر من الدرجة القصوى. أعلى ما تصل إليه: '+(e+fm).toFixed(2)+' من '+tot+'.');
+ else toolOut('تحتاج '+need.toFixed(2)+' من '+fm+' في الاختبار النهائي ('+Math.round(need/fm*100)+'%) لتصل إلى '+tg+' من '+tot+'.');
+}
+function toHijri(iso){return parseD(iso).toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function fromHijri(y,m,d){
+ const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric',month:'numeric',day:'numeric'});
+ const g=new Date(Math.floor(y*0.970229+621.5725)-1,0,1);
+ for(let i=0;i<800;i++){const p=Object.fromEntries(f.formatToParts(g).map(x=>[x.type,x.value]));if(+p.year===y&&+p.month===m&&+p.day===d)return localDate(g);g.setDate(g.getDate()+1)}
+ return null;
+}
+function gToH(){const v=$('hjG').value;if(!v){toolOut('اختر تاريخاً ميلادياً.');return}toolOut('الموافق: '+toHijri(v)+'\n(حسب تقويم أم القرى)')}
+function hToG(){
+ const y=Number($('hjY').value),m=Number($('hjM').value),d=Number($('hjD').value);
+ if(!(y>=1300&&y<=1600&&m>=1&&m<=12&&d>=1&&d<=30)){toolOut('أدخل سنة وشهراً ويوماً هجرياً صحيحاً.');return}
+ const r=fromHijri(y,m,d);
+ toolOut(r?'الموافق: '+parseD(r).toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' ('+r+')':'هذا التاريخ غير موجود في تقويم أم القرى.');
+}
+function calcCount(){
+ const v=$('cdDate')&&$('cdDate').value;let t='';
+ if(v){const n=dayDiff(v);t=n>0?'باقي '+n+' يوم':n===0?'اليوم هو الموعد!':'مضى على الموعد '+(-n)+' يوم'}
+ const up=tasks.filter(x=>!x.done&&(x.type==='exam'||x.type==='homework')&&dayDiff(x.date)>=0).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6);
+ if(up.length)t+=(t?'\n\n':'')+'من مذكرتك:\n'+up.map(x=>(x.type==='exam'?'📝 ':'📚 ')+x.name+' — '+(dayDiff(x.date)===0?'اليوم':'بعد '+dayDiff(x.date)+' يوم')).join('\n');
+ if(t)toolOut(t);else if($('toolOut'))$('toolOut').innerHTML='';
+}
+function calcPlan(){
+ const total=Number($('plTotal').value),date=$('plDate').value,off=Math.max(0,Number($('plOff').value)||0);
+ if(!(total>0)||!date){toolOut('أدخل عدد الصفحات وموعد الاختبار.');return}
+ const left=dayDiff(date)-off;
+ if(left<=0){toolOut('ما بقي أيام كافية. الموعد قريب جداً أو أيام الراحة أكثر من المتبقي.');return}
+ const per=Math.ceil(total/left);
+ toolOut('باقي '+left+' يوم مذاكرة.\nالمطلوب: '+per+' صفحة/درس يومياً لإنهاء '+total+'.\nنصيحة: اترك آخر يوم للمراجعة العامة.');
+}
+function calcWords(){
+ const t=$('wcText').value,w=(t.trim().match(/\S+/g)||[]).length;
+ toolOut('الكلمات: '+w+'\nالأحرف: '+t.length+'\nالأحرف بدون مسافات: '+t.replace(/\s/g,'').length+'\nوقت القراءة تقريباً: '+Math.max(w?1:0,Math.round(w/180))+' دقيقة');
+}
+
+/* ===== محرر النصوص ===== */
+const TXT={
+ trim:t=>t.split('\n').map(l=>l.replace(/[ \t]+/g,' ').trim()).join('\n').trim(),
+ noEmpty:t=>t.split('\n').filter(l=>l.trim()).join('\n'),
+ noTashkeel:t=>t.replace(/[\u064B-\u065F\u0670]/g,''),
+ noTatweel:t=>t.replace(/\u0640/g,''),
+ dedupe:t=>[...new Set(t.split('\n'))].join('\n'),
+ sort:t=>t.split('\n').sort((a,b)=>a.localeCompare(b,'ar')).join('\n'),
+ reverse:t=>t.split('\n').reverse().join('\n'),
+ upper:t=>t.toUpperCase(),
+ lower:t=>t.toLowerCase(),
+ title:t=>t.toLowerCase().replace(/\b([a-z])/g,c=>c.toUpperCase()),
+ toAr:t=>t.replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),
+ toEn:t=>t.replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0)
+};
+let txHist=[];
+function txStats(){
+ const t=$('txText').value,w=(t.trim().match(/\S+/g)||[]).length;
+ $('txStats').textContent='الكلمات: '+w+' • الأحرف: '+t.length+' • الأسطر: '+(t?t.split('\n').length:0);
+}
+function txPush(){const v=$('txText').value;if(txHist[txHist.length-1]!==v){txHist.push(v);if(txHist.length>30)txHist.shift()}}
+function txApply(k){const el=$('txText');if(!el.value||!TXT[k])return;txPush();el.value=TXT[k](el.value);txStats()}
+function txReplace(){
+ const f=$('txFind').value,el=$('txText');if(!f||!el.value)return;
+ const re=new RegExp(f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),$('txCase').checked?'g':'gi');
+ let n=0;txPush();const r=$('txRepl').value;
+ el.value=el.value.replace(re,()=>{n++;return r});
+ $('txStats').textContent='تم استبدال '+n+' موضع • '+'الكلمات: '+(el.value.trim().match(/\S+/g)||[]).length;
+}
+function txUndo(){if(!txHist.length)return;$('txText').value=txHist.pop();txStats()}
+function txClear(){const el=$('txText');if(!el.value)return;txPush();el.value='';txStats()}
+async function txCopy(){
+ const el=$('txText');if(!el.value)return;
+ try{await navigator.clipboard.writeText(el.value);$('txStats').textContent='تم النسخ ✅'}
+ catch(e){el.select();try{document.execCommand('copy');$('txStats').textContent='تم النسخ ✅'}catch(e2){$('txStats').textContent='تعذر النسخ؛ حدد النص وانسخه يدوياً.'}}
+}
+function txDownload(){
+ const el=$('txText');if(!el.value)return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+el.value],{type:'text/plain;charset=utf-8'}));a.download='text.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+const LIFE_LABELS={home:'🏠 منزلية',deferred:'⏳ مؤجلة',project:'🚀 مشروع',goal:'🎯 هدف'};
+let lifeItems=[];try{lifeItems=JSON.parse(localStorage.getItem('waqti_life')||'[]');if(!Array.isArray(lifeItems))lifeItems=[]}catch(e){lifeItems=[]}
+let activeLife='all';
+function saveLifeData(){try{localStorage.setItem('waqti_life',JSON.stringify(lifeItems))}catch(e){}}
+function showLife(key,btn){activeLife=key;document.querySelectorAll('#lifeTabs button').forEach(b=>{b.classList.remove('on');b.classList.add('secondary')});if(btn){btn.classList.add('on');btn.classList.remove('secondary')}renderLife()}
+function renderLife(){const box=$('lifeList');if(!box)return;const arr=lifeItems.filter(x=>activeLife==='all'||x.category===activeLife).sort((a,b)=>(a.done-b.done));box.innerHTML='';if(!arr.length){box.innerHTML='<div class="empty">لا توجد عناصر في هذا القسم. أضف أول عنصر ✨</div>';return}arr.forEach(item=>{const row=document.createElement('div');row.className='task'+(item.done?' done':'');const check=document.createElement('input');check.type='checkbox';check.className='check';check.checked=!!item.done;check.setAttribute('aria-label','إنجاز العنصر');check.onchange=()=>{item.done=check.checked;saveLifeData();renderLife();renderIntelligenceDashboard()};const info=document.createElement('div');info.className='task-info';const title=document.createElement('div');title.className='task-title';title.textContent=item.name;const meta=document.createElement('div');meta.className='life-meta';meta.textContent=LIFE_LABELS[item.category]+(item.date?' • '+item.date:'');info.append(title,meta);if(item.note){const note=document.createElement('div');note.className='task-note';note.textContent=item.note;info.append(note)}const del=document.createElement('button');del.textContent='×';del.title='حذف';del.setAttribute('aria-label','حذف العنصر');del.style.cssText='background:none;color:#8291ad;font-size:20px';del.onclick=()=>{lifeItems=lifeItems.filter(x=>x.id!==item.id);saveLifeData();renderLife()};row.append(check,info,del);box.append(row)})}
+function openLifeModal(){$('lifeModal').classList.add('show');$('lifeName').value='';$('lifeNote').value='';$('lifeDate').value='';$('lifeName').focus()}
+function closeLifeModal(){$('lifeModal').classList.remove('show')}
+function saveLife(){const name=$('lifeName').value.trim();if(!name){$('lifeName').focus();return}lifeItems.push({id:Date.now(),name,category:$('lifeCategory').value,date:$('lifeDate').value,note:$('lifeNote').value.trim(),done:false});saveLifeData();renderLife();closeLifeModal()}
+$('lifeModal').addEventListener('click',e=>{if(e.target.id==='lifeModal')closeLifeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('lifeModal').classList.contains('show'))closeLifeModal()});
+const WEEK_DAYS=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];let weeklyPlan={};try{weeklyPlan=JSON.parse(localStorage.getItem('waqti_weekly_plan')||'{}')||{}}catch(e){weeklyPlan={}}
+function saveWeekly(){try{localStorage.setItem('waqti_weekly_plan',JSON.stringify(weeklyPlan))}catch(e){}}
+function renderWeekly(){const box=$('weeklyGrid');if(!box)return;box.innerHTML='';WEEK_DAYS.forEach((day,i)=>{const wrap=document.createElement('div');wrap.className='week-field';const label=document.createElement('label');label.textContent=day;label.htmlFor='weekDay'+i;const date=document.createElement('input');date.type='date';date.id='weekDate'+i;date.setAttribute('aria-label','تاريخ '+day);date.value=weeklyPlan[i]?.date||'';const area=document.createElement('textarea');area.id='weekDay'+i;area.rows=4;area.placeholder='المهام والمواعيد لهذا اليوم...';area.value=weeklyPlan[i]?.text||'';area.addEventListener('input',()=>{weeklyPlan[i]={date:date.value,text:area.value};saveWeekly()});date.addEventListener('change',()=>{weeklyPlan[i]={date:date.value,text:area.value};saveWeekly()});wrap.append(label,date,area);box.append(wrap)})}
+function weeklyDocument(){const rows=WEEK_DAYS.map((day,i)=>{const p=weeklyPlan[i]||{};return `<tr><th>${day}</th><td>${escapeWeekly(p.date||'')}</td><td>${escapeWeekly(p.text||'').replace(/\n/g,'<br>')}</td></tr>`}).join('');return `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>جدولي الأسبوعي - وقتي</title><style>body{font-family:Tahoma,Arial;padding:24px;color:#111}h1{text-align:center}table{width:100%;border-collapse:collapse}th,td{border:1px solid #777;padding:12px;text-align:right;vertical-align:top;white-space:pre-wrap}th{width:16%;background:#eee}@media print{body{padding:0}}</style><h1>جدولي الأسبوعي</h1><table><tr><th>اليوم</th><th>التاريخ</th><th>الخطة والمهام</th></tr>${rows}</table></html>`}
+function escapeWeekly(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function downloadWeekly(){const blob=new Blob(['\ufeff'+weeklyDocument()],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='جدولي-الأسبوعي.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
+function printWeekly(){const w=window.open('','_blank');if(!w){alert('اسمح بفتح النوافذ المنبثقة حتى تتمكن من الطباعة.');return}w.document.open();w.document.write(weeklyDocument());w.document.close();w.focus();setTimeout(()=>w.print(),350)}
+function clearWeekly(){if(!confirm('هل تريد مسح جميع بيانات الجدول الأسبوعي؟'))return;weeklyPlan={};saveWeekly();renderWeekly()}
+
+function renderWeek(){let names=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];let day=today.getDay();let html='';for(let i=0;i<7;i++){let d=new Date(today);d.setDate(today.getDate()-day+i);const act=days.includes(localDate(d));html+=`<div class="day ${localDate(d)===localDate(today)?'today':''} ${act?'active':''}">${names[i]}<b>${d.getDate()}</b><span class="flame">${act?'🔥':''}</span></div>`}$('week').innerHTML=html}
+$('todayDate').textContent=today.toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+render();renderStudy();renderLife();renderWeekly();renderWeek();renderProfile();renderReminderUI();showTool('gpa');
+let focusDuration=25,seconds=focusDuration*60,interval=null;try{const saved=Number(localStorage.getItem('waqti_focus_minutes'));if(Number.isInteger(saved)&&saved>=1&&saved<=180)focusDuration=saved}catch(e){}seconds=focusDuration*60;
+function showTimer(){$('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+function updateFocusLabel(text){$('timerLabel').textContent=text||('وقت التركيز — '+focusDuration+' دقيقة')}
+function applyFocusDuration(){const n=Number($('focusMinutes').value);if(!Number.isInteger(n)||n<1||n>180){$('focusHint').textContent='أدخل مدة صحيحة من 1 إلى 180 دقيقة.';return}clearInterval(interval);interval=null;focusDuration=n;seconds=n*60;try{localStorage.setItem('waqti_focus_minutes',String(n))}catch(e){}$('timerToggle').textContent='ابدأ';updateFocusLabel();showTimer();$('focusHint').textContent='تم ضبط مدة التركيز على '+n+' دقيقة.';document.querySelectorAll('.focus-presets button').forEach(b=>b.classList.toggle('active',Number(b.textContent.split(' ')[0])===n))}
+function setFocusPreset(n,button){$('focusMinutes').value=n;applyFocusDuration()}
+function toggleTimer(){if(interval){clearInterval(interval);interval=null;$('timerToggle').textContent='استئناف';return}$('timerToggle').textContent='إيقاف';interval=setInterval(()=>{seconds--;showTimer();if(seconds<=0){clearInterval(interval);interval=null;$('timerToggle').textContent='ابدأ';updateFocusLabel('انتهت الجلسة! أحسنت');$('focusHint').textContent='أحسنت! انتهت جلسة التركيز. خذ استراحة قصيرة قبل جلسة جديدة.';seconds=focusDuration*60;showTimer()}},1000)}
+function resetTimer(){clearInterval(interval);interval=null;seconds=focusDuration*60;showTimer();$('timerToggle').textContent='ابدأ';updateFocusLabel();$('focusHint').textContent='تمت إعادة المؤقت إلى '+focusDuration+' دقيقة.'}
+$('focusMinutes').value=focusDuration;updateFocusLabel();showTimer();document.querySelectorAll('.focus-presets button').forEach(b=>b.classList.toggle('active',Number(b.textContent.split(' ')[0])===focusDuration));
+
+// ===== WAQTI Intelligence Dashboard: local, transparent analytics =====
+function renderIntelligenceDashboard(){
+ const $id=id=>document.getElementById(id);if(!$id('insDone'))return;
+ const total=tasks.length,done=tasks.filter(t=>t.done),pending=tasks.filter(t=>!t.done),todayStr=localDate(new Date());
+ const overdue=pending.filter(t=>t.date&&t.date<todayStr).length;
+ const minutes=done.reduce((n,t)=>n+(Number(t.duration)||0),0);
+ $id('insDone').textContent=done.length;$id('insMinutes').textContent=minutes.toLocaleString('ar');$id('insOverdue').textContent=overdue;$id('insRate').textContent=(total?Math.round(done.length/total*100):0)+'%';
+ const labels=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+ const now=new Date();const counts=[];for(let back=6;back>=0;back--){const d=new Date(now);d.setDate(now.getDate()-back);const key=localDate(d);counts.push({key,label:labels[d.getDay()],count:done.filter(t=>t.doneAt===key).length})}
+ const max=Math.max(1,...counts.map(x=>x.count));$id('insWeekBars').innerHTML=counts.map(x=>`<div class="ins-bar-col"><b>${x.count}</b><div class="ins-bar" style="height:${Math.max(3,x.count/max*125)}px" title="${x.count} مهمة"></div><small>${x.label.slice(0,3)}</small></div>`).join('');
+ const levels=[['عالية','high'],['متوسطة','medium'],['منخفضة','low']];const sum=pending.length||1;
+ $id('insPriority').innerHTML=levels.map(([label,key])=>{const n=pending.filter(t=>(t.priority||'medium')===key).length;return `<div class="ins-row"><span style="width:54px">${label}</span><div class="ins-track"><div class="ins-fill" style="width:${n/sum*100}%"></div></div><b>${n}</b></div>`}).join('')||'لا توجد بيانات';
+ const dueSoon=pending.filter(t=>{if(!t.date)return false;const delta=dayDiff(t.date);return delta>=0&&delta<=3}).length;
+ let risk='منخفض';let riskText='لا يظهر ضغط مرتفع وفق المهام والمواعيد المسجلة حالياً.';if(overdue>=3||dueSoon>=5){risk='مرتفع';riskText='لديك عدة مهام متأخرة أو مستحقة خلال ثلاثة أيام. راجع الأولويات ووزّع العمل على فترات قصيرة.'}else if(overdue>0||dueSoon>=2){risk='متوسط';riskText='يوجد بعض الضغط القريب. ابدأ بالمهام الأعلى أولوية والأقرب موعداً.'}
+ $id('insRisk').innerHTML=`<b style="color:${risk==='مرتفع'?'var(--red)':risk==='متوسط'?'var(--orange)':'var(--green)'}">مستوى الضغط: ${risk}</b><br>${riskText}<br><br>المهام المتأخرة: ${overdue} • المستحقة خلال 3 أيام: ${dueSoon} • المفتوحة: ${pending.length}`;
+ const suggestions=[];if(!total)suggestions.push('أضف أول مهمة حتى تبدأ لوحة التحليلات في تكوين صورة عن تقدمك.');else{if(overdue)suggestions.push(`ابدأ بمراجعة ${overdue} مهمة متأخرة، وحدد ما يلزم إنجازه وما يمكن إعادة جدولته.`);if(pending.some(t=>t.priority==='high'))suggestions.push('لديك مهام بأولوية عالية؛ خصص لها وقتاً واضحاً قبل المهام الأقل أهمية.');if(done.length===0)suggestions.push('سجّل إنجاز المهام عند إتمامها حتى تصبح تقاريرك الأسبوعية أدق.');if(done.length>0)suggestions.push(`أنجزت ${done.length} مهمة. حافظ على تسجيل الإنجاز يومياً لمقارنة تقدمك أسبوعاً بعد أسبوع.`);if(pending.length&&pending.reduce((n,t)=>n+(Number(t.duration)||0),0)>300)suggestions.push('الوقت التقديري للمهام المفتوحة يتجاوز 5 ساعات؛ قسّمها على أكثر من جلسة أو يوم.');}
+ $id('insSuggestions').innerHTML=suggestions.map(x=>`<div class="ins-suggestion">✦ ${x}</div>`).join('');
+}
+
+// Main navigation and secondary menus
+const PAGE_LABELS={home:['⌂ الرئيسية','⌂ Home'],insights:['📊 التحليلات','📊 Insights'],study:['📚 الدراسة','📚 Study'],planner:['🗓 التخطيط','🗓 Planner'],tools:['🧰 الأدوات','🧰 Tools'],profile:['👤 ملفي','👤 Profile'],settings:['⚙ الإعدادات','⚙ Settings']};
+function classifyPage(el){const id=el.id||'';if(id==='intelligenceDashboard')return 'insights';const title=el.querySelector('h3')?.textContent||'';
+ if(id==='profilePagePanel'||id==='settingsPagePanel')return el.dataset.page;
+ if(id==='toolsPanel'||title.includes('جلسة تركيز')||title.includes('التذكيرات')||title.includes('اسأل مساعدك'))return 'tools';
+ if(id==='lifePlanner'||id==='weeklyPlanner'||title.includes('مذكرتي السريعة')||title.includes('مهامك القادمة'))return 'planner';
+ if(title.includes('مذاكرة الاختبارات')||title.includes('ملفي الدراسي')||title.includes('كتبي ومقرراتي')||title.includes('استيراد من مدرستي'))return 'study';
+ if(title.includes('نظرة على الأسبوع'))return 'home';
+ return 'home';}
+function initPageGroups(){document.querySelectorAll('main > section.panel, aside > section').forEach(el=>{el.dataset.page=classifyPage(el)});}
+function showPage(page,btn){document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('main > section.panel, aside > section').forEach(el=>el.classList.toggle('page-hidden',el.dataset.page!==page));
+ document.querySelector('.welcome').classList.toggle('page-hidden',page!=='home');document.querySelector('.stats').classList.toggle('page-hidden',page!=='home');
+ const sub=$('subNav');const subs={home:[['نظرة الأسبوع','week']],insights:[['لوحة ذكاء وقتي','intelligenceDashboard']],study:[['قوائم الاختبارات','studyChecklist'],['ملفي الدراسي','pfStage'],['كتبي ومقرراتي','booksList'],['مدرستي','importText']],planner:[['مذكرتي السريعة','nqText'],['تنظيم الحياة','lifePlanner'],['الجدول الأسبوعي','weeklyPlanner'],['مهامي','taskList']],tools:[['المساعد الذكي','planAnswer'],['الحاسبات','toolsPanel'],['التذكيرات','rmOn'],['جلسة التركيز','timer']],profile:[['الملف التعريفي','profilePagePanel']],settings:[['الإعدادات','settingsPagePanel']]};
+ sub.innerHTML='';(subs[page]||[]).forEach(([label,id])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>jumpTo(id);sub.appendChild(b)});window.scrollTo({top:0,behavior:'smooth'});}
+function jumpTo(id){const target=$(id);if(!target)return;let page=target.closest('[data-page]')?.dataset.page;if(page&&page!==$('mainNav').querySelector('button.active')?.dataset.page)showPage(page);target.scrollIntoView({behavior:'smooth',block:'center'});}
+let userProfile={};try{userProfile=JSON.parse(localStorage.getItem('waqti_user_profile')||'{}')||{}}catch(e){}
+function renderUserProfile(){['userName','userNickname','userGoal','userSchool','userAbout'].forEach(id=>{if($(id))$(id).value=userProfile[id]||''});const name=userProfile.userName||'مستخدم وقتي';$('profileDisplayName').textContent=name+ (userProfile.userNickname?' • '+userProfile.userNickname:'');$('profileGoalPreview').textContent=userProfile.userGoal||'خطط بذكاء وأنجز أهدافك';$('profileAvatar').textContent=[...name.trim()][0]||'م';document.querySelector('.profile span').textContent=name;document.querySelector('.avatar').textContent=[...name.trim()][0]||'م';}
+function saveUserProfile(){userProfile={};['userName','userNickname','userGoal','userSchool','userAbout'].forEach(id=>userProfile[id]=$(id).value.trim());try{localStorage.setItem('waqti_user_profile',JSON.stringify(userProfile))}catch(e){}renderUserProfile();$('profileSavedMsg').textContent='تم حفظ ملفك التعريفي بنجاح.'}
+let appSettings={language:'ar',theme:'dark',weekStart:'0'};try{appSettings={...appSettings,...JSON.parse(localStorage.getItem('waqti_settings')||'{}')}}catch(e){}
+function saveAppSettings(){appSettings.language=$('appLanguage').value;appSettings.theme=$('appTheme').value;appSettings.weekStart=$('weekStart').value;try{localStorage.setItem('waqti_settings',JSON.stringify(appSettings))}catch(e){}applyAppSettings()}
+function applyAppSettings(){document.documentElement.lang=appSettings.language;document.documentElement.dir=appSettings.language==='ar'?'rtl':'ltr';document.body.classList.toggle('light-mode',appSettings.theme==='light');$('appLanguage').value=appSettings.language;$('appTheme').value=appSettings.theme;$('weekStart').value=appSettings.weekStart;
+ document.querySelectorAll('#mainNav button').forEach(b=>{const pair=PAGE_LABELS[b.dataset.page];if(pair)b.textContent=pair[appSettings.language==='en'?1:0]});
+ $('subNav').setAttribute('aria-label',appSettings.language==='en'?'Secondary navigation':'القائمة الفرعية');}
+function exportBackup(){const keys=['waqti_tasks','waqti_study','waqti_life','waqti_weekly_plan','waqti_profile','waqti_days','waqti_reminders','waqti_focus_minutes','waqti_user_profile','waqti_settings','waqti_onboarding'];const data={app:'waqti',version:1,exportedAt:new Date().toISOString(),storage:{}};keys.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)data.storage[k]=v});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='waqti-backup-'+localDate(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function importBackup(event){const file=event.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(data.app!=='waqti'||!data.storage||typeof data.storage!=='object')throw new Error('ملف النسخة الاحتياطية غير صالح.');if(!confirm('سيتم استبدال البيانات المحلية بالبيانات الموجودة في النسخة الاحتياطية. هل تريد المتابعة؟'))return;Object.entries(data.storage).forEach(([k,v])=>{if(k.startsWith('waqti_')&&typeof v==='string')localStorage.setItem(k,v)});alert('تم استيراد النسخة الاحتياطية. سيتم تحديث التطبيق الآن.');location.reload()}catch(err){alert(err.message||'تعذر قراءة الملف.')}finally{event.target.value=''}};reader.readAsText(file)}
+function resetWaqtiData(){if(!confirm('تنبيه: سيتم حذف مهامك وأهدافك وجداولك وإعداداتك المحفوظة على هذا المتصفح. هل أنت متأكد؟'))return;if(!confirm('تأكيد أخير: لا يمكن التراجع عن الحذف إلا إذا كان لديك ملف نسخة احتياطية.'))return;Object.keys(localStorage).filter(k=>k.startsWith('waqti_')).forEach(k=>localStorage.removeItem(k));location.reload()}
+initPageGroups();renderUserProfile();$('appLanguage').value=appSettings.language;$('appTheme').value=appSettings.theme;$('weekStart').value=appSettings.weekStart;applyAppSettings();showPage('home');
+
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+
+/* ===== Personalised onboarding for students, professionals and everyone ===== */
+let waqtiSetup={};
+try{waqtiSetup=JSON.parse(localStorage.getItem('waqti_onboarding')||'{}')||{}}catch(e){waqtiSetup={}}
+const ROLE_NAMES={student:'طالب مدرسي',university:'طالب جامعي',employee:'موظف',freelancer:'عمل حر / صاحب مشروع',personal:'تنظيم شخصي',other:'فئة أخرى'};
+function obChooseRole(role,btn){waqtiSetup.role=role;document.querySelectorAll('.role-card').forEach(x=>x.classList.toggle('selected',x===btn));}
+function obNext(step){
+ if(step===2&&!waqtiSetup.role){alert('اختر الفئة الأقرب لك أولاً.');return;}
+ if(step===3){
+  const days=[...document.querySelectorAll('#obDays input:checked')].map(x=>Number(x.value));
+  if(!days.length){alert('اختر يوماً نشطاً واحداً على الأقل.');return;}
+  Object.assign(waqtiSetup,{name:$('obName').value.trim(),goal:$('obGoal').value,focus:$('obFocus').value,hours:Number($('obHours').value),wake:$('obWake').value||'07:00',sleep:$('obSleep').value||'22:00',days,commitments:$('obCommitments').value.trim()});
+  $('obSummary').innerHTML=`<h4>ملخص إعدادك</h4><div class="slot"><span class="time">الفئة</span><span>${ROLE_NAMES[waqtiSetup.role]}</span></div><div class="slot"><span class="time">الهدف</span><span>${waqtiSetup.goal}</span></div><div class="slot"><span class="time">التركيز</span><span>${waqtiSetup.focus}</span></div><div class="slot"><span class="time">الوقت اليومي</span><span>${waqtiSetup.hours} ساعات تقريباً</span></div><div class="slot"><span class="time">روتينك</span><span>${waqtiSetup.wake} — ${waqtiSetup.sleep}</span></div><div class="slot"><span class="time">أيام النشاط</span><span>${days.length} أيام في الأسبوع</span></div>${waqtiSetup.commitments?`<div class="slot"><span class="time">التزاماتك</span><span>${escapeHTML(waqtiSetup.commitments)}</span></div>`:''}`;
+ }
+ document.querySelectorAll('.onboard-step').forEach(x=>x.classList.toggle('active',Number(x.dataset.step)===step));$('obProgress').style.width=(step/3*100)+'%';
+}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function applyAudience(){
+ const role=waqtiSetup.role||'student',isLearner=['student','university'].includes(role);
+ const studyNav=document.querySelector('#mainNav button[data-page="study"]');if(studyNav)studyNav.style.display=isLearner?'':'none';
+ document.querySelectorAll('main > section.panel, aside > section').forEach(el=>{
+  const title=el.querySelector('h3')?.textContent||'';
+  const schoolOnly=title.includes('ملفي الدراسي')||title.includes('كتبي ومقرراتي')||title.includes('استيراد من مدرستي');
+  const learnerOnly=title.includes('مذاكرة الاختبارات')||schoolOnly;
+  el.dataset.audience=schoolOnly?'school':(learnerOnly?'learner':'all');
+  el.classList.toggle('audience-hidden',(!isLearner&&learnerOnly)||(role==='university'&&schoolOnly));
+ });
+ if(!isLearner){const quick=document.querySelector('h3');document.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()==='المادة')l.textContent='التصنيف'});const note=$('nqText');if(note)note.placeholder='اكتب مهمة أو فكرة أو موعداً لا تريد نسيانه...';const header=document.querySelector('.brand p');if(header)header.textContent='مخططك الذكي للحياة والدراسة والعمل';}
+ const welcome=document.querySelector('.welcome h2');if(welcome)welcome.textContent=`أهلاً ${waqtiSetup.name||'بك'}، لننظم يومك ✨`;
+ const hint=document.querySelector('.welcome .hint');if(hint)hint.innerHTML=`${ROLE_NAMES[role]||'مساحتك'} <span class="setup-chip">هدفك: ${escapeHTML(waqtiSetup.goal||'التوازن وإنجاز المهام')}</span>`;
+}
+function finishOnboarding(){
+ waqtiSetup.completed=true;waqtiSetup.updatedAt=new Date().toISOString();try{localStorage.setItem('waqti_onboarding',JSON.stringify(waqtiSetup));}catch(e){}
+ if(waqtiSetup.name){userProfile.userName=waqtiSetup.name;try{localStorage.setItem('waqti_user_profile',JSON.stringify(userProfile));}catch(e){}}
+ $('onboard').classList.remove('show');applyAudience();renderUserProfile();showPage('home');generatePlan();
+}
+function editOnboarding(){
+ $('obName').value=waqtiSetup.name||userProfile.userName||'';$('obGoal').value=waqtiSetup.goal||'التوازن وإنجاز المهام';$('obFocus').value=waqtiSetup.focus||'الدراسة والتعلم';$('obHours').value=String(waqtiSetup.hours||3);$('obWake').value=waqtiSetup.wake||'07:00';$('obSleep').value=waqtiSetup.sleep||'22:00';$('obCommitments').value=waqtiSetup.commitments||'';
+ document.querySelectorAll('.role-card').forEach(b=>{b.classList.toggle('selected',b.dataset.role===waqtiSetup.role)});
+ document.querySelectorAll('#obDays input').forEach(x=>x.checked=(waqtiSetup.days||[0,1,2,3,4]).includes(Number(x.value)));
+ $('onboard').classList.add('show');obNext(1);
+}
+function makePersonalPlan(){
+ const role=waqtiSetup.role||'personal',isLearner=['student','university'].includes(role),focus=waqtiSetup.focus||'أهم مهمة';
+ const [h,m]=(waqtiSetup.wake||'07:00').split(':').map(Number);let mins=h*60+m;
+ const fmt=n=>`${String(Math.floor((n%1440)/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
+ const budget=Math.max(60,Math.min(480,(Number(waqtiSetup.hours)||3)*60));
+ const a=Math.max(25,Math.round(budget*.32/5)*5),b=Math.max(25,Math.round(budget*.32/5)*5),c=Math.max(15,Math.round(budget*.16/5)*5),review=15;
+ const slots=[['تخطيط اليوم','مراجعة المواعيد وتحديد أهم 3 أولويات',10],['الجلسة الأولى',isLearner?'مذاكرة أو إنجاز أهم واجب':'إنجاز المهمة الأهم',a],['استراحة','استراحة قصيرة وتجديد النشاط',10],['الجلسة الثانية',isLearner?'حل تدريبات أو مراجعة':'عمل مركز على '+focus,b],['المهام المرنة','مواعيدك والتزاماتك والمهام القصيرة',c],['إغلاق اليوم','مراجعة الإنجاز وتجهيز الغد',review]];
+ let html='<div class="generated-plan"><h4>نموذج يومك المقترح</h4>';
+ slots.forEach(([label,desc,dur])=>{html+=`<div class="slot"><span class="time">${fmt(mins)} · ${dur} د</span><span><b>${label}</b><br>${desc}</span></div>`;mins+=dur});
+ html+='<div class="onboard-note">المدد مبنية على الوقت اليومي الذي حددته. حرّك الجلسات حسب دوامك ومحاضراتك والتزاماتك الفعلية.</div></div>';
+ return html;
+}
+const _oldGeneratePlan=generatePlan;
+generatePlan=function(){
+ const pending=tasks.filter(t=>!t.done).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||({high:0,medium:1,low:2}[a.priority]-{high:0,medium:1,low:2}[b.priority]));
+ let html=makePersonalPlan();
+ if(pending.length){html+='<div class="generated-plan"><h4>مهامك ذات الأولوية</h4>'+pending.slice(0,8).map(t=>`<div class="slot"><span class="time">${t.date||'بدون موعد'}</span><span>${escapeHTML(t.name)} · ${t.duration||30} دقيقة</span></div>`).join('')+'</div>'}
+ $('planAnswer').innerHTML=html;
+};
+
+/* ===== AI life planner: schedule generation and weekly-plan integration ===== */
+let latestSmartPlan=null;
+function safePlanText(v){return escapeHTML(String(v??''))}
+async function createSmartPlan(){
+ const btn=$('smartPlanBtn'),status=$('smartPlanStatus'),out=$('smartPlanResult');
+ if(btn.disabled)return;
+ const pending=tasks.filter(t=>!t.done).map(t=>({name:t.name,category:t.category,date:t.date,minutes:t.duration,priority:t.priority,done:false}));
+ const openLife=lifeItems.filter(x=>!x.done).map(x=>({name:x.name,category:x.category,date:x.date,note:x.note,done:false}));
+ if(!pending.length&&!openLife.length&&!waqtiSetup.goal){status.textContent='أضف مهمة أو هدفاً واحداً على الأقل حتى نبني خطة مفيدة.';return;}
+ btn.disabled=true;btn.textContent='⏳ جارٍ بناء خطتك...';status.textContent='نحلّل وقتك والتزاماتك ونرتّب الأولويات...';out.innerHTML='<div class="assistant-answer">يتم إعداد جدول يناسب يومك. قد يستغرق ذلك لحظات.</div>';
+ const setup={role:waqtiSetup.role||'personal',goal:waqtiSetup.goal||'',focus:waqtiSetup.focus||'',hours:waqtiSetup.hours||3,wake:waqtiSetup.wake||'07:00',sleep:waqtiSetup.sleep||'22:00',days:waqtiSetup.days||[],commitments:waqtiSetup.commitments||''};
+ try{
+  const response=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'create',today:localDate(new Date()),setup,tasks:pending,lifeItems:openLife,constraints:$('plannerConstraints').value.trim()})});
+  let data={};try{data=await response.json()}catch{}
+  if(!response.ok)throw new Error(data.error||'تعذر إنشاء الخطة. تحقق من اتصالك وإعدادات الخدمة.');
+  latestSmartPlan=data.plan;renderSmartPlan(latestSmartPlan);status.textContent='تم إنشاء خطة مقترحة. راجعها قبل اعتمادها في جدولك.';
+ }catch(err){out.innerHTML='';const box=document.createElement('div');box.className='assistant-answer';box.textContent=err.message;out.appendChild(box);status.textContent='لم يتم إنشاء الخطة.'}
+ finally{btn.disabled=false;btn.textContent='✦ أنشئ خطتي الذكية'}
+}
+async function createAdaptivePlan(){
+ const btn=$('adaptivePlanBtn'),status=$('adaptiveStatus'),out=$('smartPlanResult');
+ if(btn.disabled)return;
+ const now=localDate(new Date());
+ const pending=tasks.filter(t=>!t.done).map(t=>({id:t.id,name:t.name,category:t.category,date:t.date,minutes:t.duration,priority:t.priority,type:t.type,done:false,overdue:!!t.date&&t.date<now}));
+ const completed=tasks.filter(t=>t.done).slice(-20).map(t=>({name:t.name,category:t.category,date:t.date,doneAt:t.doneAt||'',priority:t.priority}));
+ const openLife=lifeItems.filter(x=>!x.done).map(x=>({name:x.name,category:x.category,date:x.date,note:x.note,done:false}));
+ if(!pending.length&&!openLife.length){status.textContent='لا توجد مهام متبقية لإعادة تنظيمها. أضف مهامك أولاً.';return;}
+ btn.disabled=true;btn.textContent='⏳ يعيد ترتيب يومك...';status.textContent='نراجع ما أُنجز وما تأخر والتغييرات الجديدة...';
+ out.innerHTML='<div class="assistant-answer">يتم تحديث الخطة مع الاحتفاظ بالمهام المكتملة.</div>';
+ const setup={role:waqtiSetup.role||'personal',goal:waqtiSetup.goal||'',focus:waqtiSetup.focus||'',hours:waqtiSetup.hours||3,wake:waqtiSetup.wake||'07:00',sleep:waqtiSetup.sleep||'22:00',days:waqtiSetup.days||[],commitments:waqtiSetup.commitments||''};
+ try{
+  const response=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'adaptive',today:now,setup,tasks:pending,completedTasks:completed,lifeItems:openLife,constraints:$('plannerConstraints').value.trim(),changeNote:$('adaptiveReason').value.trim(),previousPlan:latestSmartPlan||null})});
+  let data={};try{data=await response.json()}catch{}
+  if(!response.ok)throw new Error(data.error||'تعذر إعادة تنظيم الخطة. تحقق من اتصالك وإعدادات الخدمة.');
+  latestSmartPlan=data.plan;renderSmartPlan(latestSmartPlan);status.textContent='';$('adaptiveStatus').textContent='تم تحديث الخطة. راجع التغييرات قبل اعتمادها.';
+ }catch(err){out.innerHTML='';const box=document.createElement('div');box.className='assistant-answer';box.textContent=err.message;out.appendChild(box);status.textContent='';$('adaptiveStatus').textContent='لم تتم إعادة التنظيم.'}
+ finally{btn.disabled=false;btn.textContent='↻ أعد تنظيم خطتي'}
+}
+function renderSmartPlan(plan){
+ const out=$('smartPlanResult');out.innerHTML='';const card=document.createElement('div');card.className='smart-result';
+ let html=`<h4>خطتك المقترحة</h4><p>${safePlanText(plan.summary)}</p>`;
+ if(plan.priorities?.length)html+='<p><b>أهم أولوياتك</b></p><ul>'+plan.priorities.map(x=>`<li>${safePlanText(x)}</li>`).join('')+'</ul>';
+ html+='<p><b>الجدول اليومي</b></p>';
+ if(plan.schedule?.length){html+=plan.schedule.map(x=>`<div class="smart-slot"><time>${safePlanText(x.start)} – ${safePlanText(x.end)}</time><div><b>${safePlanText(x.title)}</b><div class="muted">${safePlanText(x.detail)}${x.minutes?' · '+Number(x.minutes)+' دقيقة':''}</div></div></div>`).join('')}
+ else html+='<p class="muted">لم يتم اقتراح فترات زمنية محددة.</p>';
+ if(plan.carryOver?.length)html+='<p><b>مهام تُرحّل لوقت آخر</b></p><ul>'+plan.carryOver.map(x=>`<li>${safePlanText(x)}</li>`).join('')+'</ul>';
+ if(plan.tips?.length)html+='<p><b>نصائح للتنفيذ</b></p><ul>'+plan.tips.map(x=>`<li>${safePlanText(x)}</li>`).join('')+'</ul>';
+ html+='<div class="smart-result-actions"><button class="btn teal" onclick="applySmartPlanToWeekly()">إضافة إلى جدولي الأسبوعي</button><button class="btn secondary" onclick="copySmartPlan()">نسخ الخطة</button></div><p class="muted">الخطة اقتراح قابل للتعديل، وليست حجزاً تلقائياً للمواعيد.</p>';
+ card.innerHTML=html;out.append(card);
+}
+function applySmartPlanToWeekly(){
+ if(!latestSmartPlan?.schedule?.length)return;
+ const day=new Date().getDay(),date=localDate(new Date());
+ const lines=latestSmartPlan.schedule.map(x=>`${x.start}–${x.end} | ${x.title}${x.detail?' — '+x.detail:''}`).join('\n');
+ const current=weeklyPlan[day]||{};
+ if(current.text&&!confirm('يوجد محتوى محفوظ لهذا اليوم. هل تريد إضافة الخطة إليه؟'))return;
+ weeklyPlan[day]={date:current.date||date,text:(current.text?current.text+'\n\n':'')+`خطة وقتي الذكية — ${date}\n`+lines};saveWeekly();renderWeekly();
+ const status=$('smartPlanStatus');status.textContent='أُضيفت الخطة إلى يوم '+WEEK_DAYS[day]+' في الجدول الأسبوعي.';
+ const target=$('weeklyPlanner');target.scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function copySmartPlan(){
+ if(!latestSmartPlan)return;const p=latestSmartPlan;
+ const text=[p.summary,'','الأولويات:',...(p.priorities||[]).map(x=>'• '+x),'','الجدول:',...(p.schedule||[]).map(x=>`${x.start}–${x.end} | ${x.title} — ${x.detail}`),'','مهام مؤجلة:',...(p.carryOver||[]).map(x=>'• '+x),'','نصائح:',...(p.tips||[]).map(x=>'• '+x)].join('\n');
+ try{await navigator.clipboard.writeText(text);$('smartPlanStatus').textContent='تم نسخ الخطة.'}catch{$('smartPlanStatus').textContent='تعذر النسخ تلقائياً؛ يمكنك تحديد نص الخطة ونسخه.'}
+}
+
+// Make onboarding reachable later from the profile page.
+const profilePanel=document.getElementById('profilePagePanel');
+if(profilePanel&&!document.getElementById('editSetupBtn')){const b=document.createElement('button');b.id='editSetupBtn';b.className='btn secondary';b.style.marginTop='10px';b.textContent='تعديل إعداد خطة وقتي';b.onclick=editOnboarding;profilePanel.appendChild(b)}
+if(!waqtiSetup.completed){$('onboard').classList.add('show');}
+else{applyAudience();}
+
+</script>
+<script src="./supabase-config.js"></script>
+<script type="module">
+import { createClient from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL = (window.WAQTI_SUPABASE_URL || '').trim();
+const SUPABASE_ANON_KEY = (window.WAQTI_SUPABASE_ANON_KEY || '').trim();
+const CLOUD_KEYS = ['waqti_tasks','waqti_study','waqti_life','waqti_weekly_plan','waqti_profile','waqti_days','waqti_reminders','waqti_focus_minutes','waqti_user_profile','waqti_settings','waqti_onboarding'];
+let supabase = null, cloudUser = null, autoTimer = null, authReady = false;
+const el = id => document.getElementById(id);
+function status(message, bad=false){ const n=el('cloudStatus'); if(n){n.textContent=message;n.style.color=bad?'#ef8585':'';} }
+function badge(text){ if(el('cloudStateBadge')) el('cloudStateBadge').textContent=text; }
+function paintSession(user){
+ cloudUser=user||null;
+ if(el('cloudAuthForm')) el('cloudAuthForm').hidden=!!user;
+ if(el('cloudSignedIn')) el('cloudSignedIn').hidden=!user;
+ if(el('cloudUserEmail')) el('cloudUserEmail').textContent=user?.email||'';
+ if(el('cloudAutoSync')) el('cloudAutoSync').checked=localStorage.getItem('waqti_cloud_auto_sync')==='1';
+ badge(user?'متصل':'غير متصل');
+ if(user) status('تم تسجيل الدخول. اختر رفع بيانات هذا الجهاز أو استعادة النسخة السحابية.');
+}
+function localSnapshot(){const storage={};for(const key of CLOUD_KEYS){const value=localStorage.getItem(key);if(value!==null)storage[key]=value;}return {storage, schema:1, clientUpdatedAt:new Date().toISOString()};}
+function validateSnapshot(data){if(!data||typeof data!=='object'||!data.storage||typeof data.storage!=='object')throw new Error('بيانات السحابة غير صالحة.');const clean={};for(const [k,v] of Object.entries(data.storage)){if(CLOUD_KEYS.includes(k)&&typeof v==='string'&&v.length<2_000_000)clean[k]=v;}return clean;}
+async function signUp(){if(!supabase)return status('إعداد Supabase غير مكتمل. راجع README-AR.txt.',true);const email=el('cloudEmail').value.trim(),password=el('cloudPassword').value;if(!email||password.length<8)return status('أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.',true);setBusy(true);try{const {data,error}=await supabase.auth.signUp({email,password});if(error)throw error;if(data.session){paintSession(data.user);status('تم إنشاء الحساب وتسجيل الدخول.');}else status('تم إرسال رسالة تأكيد إلى بريدك. أكّد البريد ثم سجّل الدخول.');}catch(e){status('تعذر إنشاء الحساب: '+e.message,true);}finally{setBusy(false);}}
+async function signIn(){if(!supabase)return status('إعداد Supabase غير مكتمل. راجع README-AR.txt.',true);const email=el('cloudEmail').value.trim(),password=el('cloudPassword').value;if(!email||!password)return status('أدخل البريد الإلكتروني وكلمة المرور.',true);setBusy(true);try{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;paintSession(data.user);status('تم تسجيل الدخول بنجاح.');}catch(e){status('تعذر تسجيل الدخول: '+e.message,true);}finally{setBusy(false);}}
+function setBusy(v){['cloudSignInBtn','cloudSignUpBtn'].forEach(id=>{if(el(id))el(id).disabled=v;});}
+async function pushCloud(silent=false){if(!supabase||!cloudUser)throw new Error('سجّل الدخول أولاً.');const payload={user_id:cloudUser.id,data:localSnapshot(),updated_at:new Date().toISOString()};const {error}=await supabase.from('waqti_user_data').upsert(payload,{onConflict:'user_id'});if(error)throw error;if(!silent)status('تمت مزامنة بيانات هذا الجهاز إلى حسابك بنجاح.');}
+async function pullCloud(){if(!supabase||!cloudUser)throw new Error('سجّل الدخول أولاً.');const {data,error}=await supabase.from('waqti_user_data').select('data,updated_at').eq('user_id',cloudUser.id).maybeSingle();if(error)throw error;if(!data)throw new Error('لا توجد نسخة سحابية لهذا الحساب حتى الآن.');const clean=validateSnapshot(data.data);if(!Object.keys(clean).length)throw new Error('النسخة السحابية لا تحتوي على بيانات قابلة للاستعادة.');if(!confirm('سيتم استبدال بيانات وَقْتي على هذا الجهاز ببيانات الحساب السحابية. يُفضّل تصدير نسخة احتياطية أولاً. هل تريد المتابعة؟'))return;for(const key of CLOUD_KEYS)localStorage.removeItem(key);for(const [key,value] of Object.entries(clean))localStorage.setItem(key,value);localStorage.setItem('waqti_cloud_last_sync',data.updated_at||new Date().toISOString());status('تمت استعادة بيانات السحابة. سيتم تحديث الصفحة.');setTimeout(()=>location.reload(),700);}
+window.waqtiCloudSignUp=signUp;
+window.waqtiCloudSignIn=signIn;
+window.waqtiCloudSignOut=async()=>{if(!supabase)return;const {error}=await supabase.auth.signOut();if(error)status('تعذر تسجيل الخروج: '+error.message,true);else{paintSession(null);status('تم تسجيل الخروج. تبقى بيانات هذا الجهاز محفوظة محلياً.');}};
+window.waqtiCloudSyncNow=async()=>{try{status('جارٍ رفع البيانات المشفرة أثناء النقل...');await pushCloud(false);localStorage.setItem('waqti_cloud_last_sync',new Date().toISOString());}catch(e){status('فشلت المزامنة: '+e.message,true);}};
+window.waqtiCloudRestore=async()=>{try{status('جارٍ جلب النسخة السحابية...');await pullCloud();}catch(e){status('تعذرت الاستعادة: '+e.message,true);}};
+window.waqtiSetAutoSync=enabled=>{localStorage.setItem('waqti_cloud_auto_sync',enabled?'1':'0');status(enabled?'فُعّلت المزامنة التلقائية. ستُرفع التغييرات بعد حفظها.':'تم إيقاف المزامنة التلقائية.');if(enabled&&cloudUser)window.waqtiCloudSyncNow();};
+// Observe same-tab localStorage writes without changing the app's existing save functions.
+const originalSetItem=Storage.prototype.setItem;
+Storage.prototype.setItem=function(key,value){originalSetItem.call(this,key,value);if(this===localStorage&&CLOUD_KEYS.includes(String(key))&&authReady&&cloudUser&&localStorage.getItem('waqti_cloud_auto_sync')==='1'){clearTimeout(autoTimer);autoTimer=setTimeout(()=>pushCloud(true).then(()=>status('تم حفظ التغييرات ومزامنتها تلقائياً.')).catch(e=>status('تعذرت المزامنة التلقائية: '+e.message,true)),1800);}};
+if(!SUPABASE_URL||!SUPABASE_ANON_KEY){status('المزامنة غير مهيأة بعد. أضف WAQTI_SUPABASE_URL وWAQTI_SUPABASE_ANON_KEY في أعلى index.html حسب التعليمات في README.',true);badge('غير مهيأ');}
+else{try{supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const {data:{session}}=await supabase.auth.getSession();paintSession(session?.user||null);supabase.auth.onAuthStateChange((_event,session)=>paintSession(session?.user||null));}catch(e){status('تعذر تهيئة الاتصال السحابي: '+e.message,true);}}
+authReady=true;
+</script>
+</body>
+</html>
