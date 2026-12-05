@@ -216,6 +216,10 @@ html[dir=ltr] .focus-settings{text-align:left}
    <div class="panel-head"><div><h3>🗄 بياناتي</h3><div class="sub">نسخة احتياطية واستعادة</div></div></div>
    <div id="dataBody"></div>
   </section>
+  <section class="panel" id="coachPanel">
+   <div class="panel-head"><div><h3 id="coachTitle">🤖 المدرّب الذكي</h3><div class="sub" id="coachSub"></div></div></div>
+   <div id="coachBody"></div>
+  </section>
   <section class="panel" id="quickNote">
    <div class="panel-head"><div><h3>🗒 مذكرتي السريعة</h3><div class="sub">أخذت واجباً؟ اكتبه هنا قبل ما تنساه</div></div></div>
    <textarea id="nqText" rows="3" placeholder="مثلاً: حل تمارين صفحة 45 و46 من كتاب الرياضيات، التسليم الأحد"></textarea>
@@ -1063,6 +1067,7 @@ function todayKind(u){return u.days.includes(today.getDay())?'work':'off'}
 const NAV=[
  {id:'home',icon:'🏠',ar:'الرئيسية',en:'Home'},
  {id:'plan',icon:'🗓',ar:'خطتي',en:'My plan',subs:[['plan-day','جدول اليوم','Today'],['plan-week','إيقاع الأسبوع','Week rhythm'],['plan-tips','العادات والنصائح','Habits & tips']]},
+ {id:'coach',icon:'🤖',ar:'المدرّب الذكي',en:'AI Coach',subs:[['coach-solve','حل مشكلة وقتي','Fix a time problem'],['coach-rescue','أنقذ يومي','Rescue my day']]},
  {id:'study',icon:'📚',ar:'دراستي',en:'Study',subs:[['study-books','كتبي ومقرراتي','Books & subjects',['school','uni']],['study-exams','مذاكرة الاختبارات','Exam prep'],['study-import','استيراد من مدرستي','Import from Madrasati',['school']]]},
  {id:'tasks',icon:'📝',ar:'مهامي',en:'My tasks',subs:[['tasks-list','المهام والمذكرة','Tasks & notes'],['tasks-life','تنظيم حياتي','Life organizer'],['tasks-weekly','جدولي الأسبوعي','Weekly schedule'],['tasks-week','نظرة على الأسبوع','Week at a glance']]},
  {id:'tools',icon:'🧰',ar:'أدوات',en:'Tools',subs:[['tools-calc','الأدوات والحاسبات','Calculators & tools'],['tools-focus','جلسة تركيز','Focus timer'],['tools-ai','المساعد الذكي','AI assistant']]},
@@ -1071,6 +1076,7 @@ const NAV=[
 const VIEWS={
  'home':['homeNow','tasksPanel','weekPanel','aiCard','focusPanel'],
  'plan-day':['planSummary','planDay'],'plan-week':['planSummary','planWeek'],'plan-tips':['planSummary','planTips'],
+ 'coach-solve':['coachPanel'],'coach-rescue':['coachPanel'],
  'study-books':['booksPanel'],'study-exams':['studyPanel'],'study-import':['importPanel'],
  'tasks-list':['quickNote','tasksPanel'],'tasks-life':['lifePlanner'],'tasks-weekly':['weeklyPlanner'],'tasks-week':['weekPanel'],
  'tools-calc':['toolsPanel'],'tools-focus':['focusPanel'],'tools-ai':['aiCard','askPanel'],
@@ -1113,6 +1119,7 @@ function go(id){if(location.hash==='#'+id)showView(id);else location.hash=id}
 function renderViewContent(id){
  if(id==='home')renderHomeNow();
  else if(id.indexOf('plan-')===0){renderPlanSummary();if(hasPlan()){if(id==='plan-day')renderPlanDay();else if(id==='plan-week')renderPlanWeek();else renderPlanTips()}}
+ else if(id.indexOf('coach-')===0)renderCoach();
  else if(id==='acct-profile')renderProfileView();
  else if(id==='acct-settings'){renderSettingsView();renderDataView()}
 }
@@ -1140,7 +1147,7 @@ function nowIndex(d,u){
 function ctaBox(text,btnText,fn){return mk('div',{class:'cta'},mk('span',{class:'big',text:'🧭'}),mk('b',{text:tt('لم تنشئ خطتك بعد','You haven\'t created your plan yet')}),mk('p',{text}),mk('button',{class:'btn',onclick:fn,text:btnText}))}
 function renderHomeNow(){
  const body=$('homeNowBody');if(!body)return;body.innerHTML='';
- if(!hasPlan()){body.appendChild(ctaBox(tt('أجب عن أسئلة بسيطة وسنبني لك جدولاً يومياً وأسبوعياً مناسباً لوقتك وأهدافك.','Answer a few quick questions and we\'ll build a daily and weekly schedule that fits your time and goals.'),tt('أنشئ خطتي الآن','Create my plan'),()=>openOnboarding(user.type?1:0)));return}
+ if(!hasPlan()){body.appendChild(ctaBox(tt('أجب عن أسئلة بسيطة وسنبني لك جدولاً يومياً وأسبوعياً مناسباً لوقتك وأهدافك.','Answer a few quick questions and we\'ll build a daily and weekly schedule that fits your time and goals.'),tt('أنشئ خطتي الآن','Create my plan'),()=>openOnboarding(user.type?1:0)));coachNudge(body);return}
  const kind=todayKind(user),d=buildDay(user,kind);d.blocks.forEach(b=>{b.kind=kind});
  const i=nowIndex(d,user),cur=d.blocks[i];
  if(cur){
@@ -1152,6 +1159,7 @@ function renderHomeNow(){
  const nxt=d.blocks.slice(i+1).filter(b=>!['free','break','sleep'].includes(b.type)).slice(0,3);
  if(nxt.length){body.appendChild(mk('div',{class:'sec-h',text:tt('التالي','Up next')}));const box=mk('div',{class:'tl'});nxt.forEach(b=>box.appendChild(tlRow(b,false)));body.appendChild(box)}
  else if(!cur)body.appendChild(mk('div',{class:'empty',text:tt('انتهت أنشطة اليوم. نوماً هانئاً 🌙','Today\'s activities are done. Sleep well 🌙')}));
+ coachNudge(body);
 }
 function tlRow(b,now){
  const inf=blockInfo(user,b);const minor=['break','free','winddown'].includes(b.type);
@@ -1500,6 +1508,282 @@ function finishOnboarding(){
  saveUser();planKind=null;
  ob.gen=true;renderOb();
  setTimeout(()=>{closeOnboarding();updateIdentity();renderNav();go('plan-day');toast(tt('تم إنشاء خطتك 🎉','Your plan is ready 🎉'))},1100);
+}
+
+
+/* ================================================================
+   المدرّب الذكي — حل مشكلات تنظيم الوقت (AI + مدرّب محلي احتياطي)
+   ================================================================ */
+const PROBLEMS={
+ procrastination:['أؤجّل المهام ولا أبدأ','I keep procrastinating','⏳'],
+ overload:['مهامي كثيرة ومتراكمة','Too many tasks piling up','📚'],
+ deadlines:['فاتتني مواعيد أو أنا متأخر','I\'m missing deadlines','⏰'],
+ focus:['لا أستطيع التركيز','I can\'t focus','🎧'],
+ exams:['اختبار قريب ووقتي ضيق','Exam soon, little time','🎯'],
+ sleep:['السهر ونوم غير منتظم','Late nights, irregular sleep','😴'],
+ energy:['إرهاق وقلة حماس','Tired and unmotivated','🔋'],
+ balance:['لا أجد وقتاً لنفسي وأسرتي','No time for myself & family','⚖️'],
+ start:['لا أعرف من أين أبدأ','Don\'t know where to start','🧭'],
+ other:['مشكلة أخرى في وقتي','Another time problem','✍️']
+};
+const PR={high:0,medium:1,low:2};
+let coach={problem:'',text:'',busy:false};
+const hhmm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const pendingSorted=()=>tasks.filter(t=>!t.done).sort((a,b)=>(PR[a.priority]-PR[b.priority])||String(a.date).localeCompare(String(b.date)));
+
+/* ---------- سعة التركيز الفعلية لكل يوم ---------- */
+function todayRemainingFocus(){
+ const d=buildDay(user,todayKind(user)),n=new Date();let nm=n.getHours()*60+n.getMinutes();if(nm<toMin(user.wake))nm+=1440;
+ return d.blocks.filter(b=>b.type==='focus').reduce((s,b)=>s+Math.max(0,b.e-Math.max(b.s,nm)),0);
+}
+function nextFocusTime(){
+ const d=buildDay(user,todayKind(user)),n=new Date();let nm=n.getHours()*60+n.getMinutes();if(nm<toMin(user.wake))nm+=1440;
+ const b=d.blocks.find(x=>x.type==='focus'&&x.s>=nm);return b?fmtTime(b.s):'';
+}
+function dayCap(off,cache){
+ if(off===0)return todayRemainingFocus();
+ const k=user.days.includes(parseD(addDays(localDate(today),off)).getDay())?'work':'off';
+ if(cache[k]===undefined)cache[k]=buildDay(user,k).placed;
+ return cache[k];
+}
+/* إعادة جدولة المتأخر والمستحق اليوم بحسب السعة الحقيقية (لا تلمس الاختبارات) */
+function localReschedule(){
+ const t0=localDate(today),H=14,cache={};
+ const cand=tasks.filter(t=>!t.done&&t.type!=='exam'&&dayDiff(t.date)<=0).sort((a,b)=>(PR[a.priority]-PR[b.priority])||String(a.date).localeCompare(String(b.date)));
+ if(!cand.length)return [];
+ let cap=[],used=[];for(let i=0;i<H;i++){cap.push(dayCap(i,cache));used.push(0)}
+ if(!cap.some(c=>c>0))cap=cap.map((c,i)=>i===0?0:120);
+ tasks.filter(t=>!t.done&&dayDiff(t.date)>0&&dayDiff(t.date)<H).forEach(t=>{used[dayDiff(t.date)]+=Number(t.duration)||30});
+ const out=[];
+ cand.forEach(t=>{
+  const dur=Number(t.duration)||30;let best=-1;
+  for(let i=0;i<H;i++){if(cap[i]>0&&used[i]+dur<=cap[i]){best=i;break}}
+  if(best<0){let mx=-1;for(let i=0;i<H;i++){const f=cap[i]-used[i];if(cap[i]>0&&f>mx){mx=f;best=i}}if(best<0)best=1}
+  used[best]+=dur;const to=addDays(t0,best);
+  if(to!==t.date)out.push({id:t.id,task:t.name,from:t.date,to,duration:dur});
+ });
+ return out;
+}
+
+/* ---------- تعديلات الخطة المقترحة (قائمة بيضاء + تحقق) ---------- */
+const TWEAK_OK={
+ hours:v=>{v=Number(v);return v>=0.5&&v<=10?Math.round(v*2)/2:null},
+ session:v=>(Number(v)===25||Number(v)===50)?Number(v):null,
+ peak:v=>PEAKS[v]?v:null,
+ exercise:v=>typeof v==='boolean'?v:(v==='true'?true:v==='false'?false:null),
+ sleep:v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(String(v))?String(v):null,
+ wake:v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(String(v))?String(v):null
+};
+function timeConfigError(d){
+ const w=toMin(d.wake);let sl=toMin(d.sleep);if(sl<=w)sl+=1440;
+ const aw=sl-w;if(aw<360||aw>1200)return tt('ساعات اليقظة غير منطقية.','Awake time is out of range.');
+ if(d.fixed){const fs=toMin(d.fs),fe=toMin(d.fe);
+  if(fs<w+30)return tt('الدوام سيبدأ قبل الاستيقاظ بنصف ساعة.','Your fixed block would start too soon after waking.');
+  if(fe>sl-120)return tt('الدوام سينتهي قريباً من وقت النوم.','Your fixed block would end too close to bedtime.')}
+ return '';
+}
+function tweakText(t){
+ const v=TWEAK_OK[t.key]?TWEAK_OK[t.key](t.value):null;
+ if(t.key==='hours')return tt('ساعات التركيز اليومية ← ','Daily focus hours → ')+v;
+ if(t.key==='session')return tt('طول الجلسة ← '+v+' دقيقة','Session length → '+v+' min');
+ if(t.key==='peak')return tt('أفضل وقت تركيز ← ','Peak focus time → ')+(PEAKS[v]?tt(PEAKS[v][0],PEAKS[v][1]):v);
+ if(t.key==='exercise')return tt('الرياضة اليومية ← ','Daily exercise → ')+(v?tt('تشغيل','On'):tt('إيقاف','Off'));
+ if(t.key==='sleep')return tt('وقت النوم ← ','Bedtime → ')+fmtTime(toMin(v));
+ if(t.key==='wake')return tt('وقت الاستيقاظ ← ','Wake-up → ')+fmtTime(toMin(v));
+ return String(t.key);
+}
+function applyTweak(t){
+ if(!t||!TWEAK_OK[t.key])return false;
+ const nv=TWEAK_OK[t.key](t.value);if(nv===null||nv===undefined)return false;
+ const cand=Object.assign({},user);cand[t.key]=nv;
+ const err=timeConfigError(cand);if(err){toast(err);return false}
+ user[t.key]=nv;saveUser();planKind=null;updateIdentity();
+ toast(tt('تم تطبيق التعديل على خطتك ✓','Change applied to your plan ✓'));return true;
+}
+
+/* ---------- المدرّب المحلي (يعمل بدون إنترنت) ---------- */
+function localCoach(problem,mode){
+ const day=buildDay(user,todayKind(user)),pend=pendingSorted();
+ const over=pend.filter(t=>dayDiff(t.date)<0),dueT=pend.filter(t=>dayDiff(t.date)===0);
+ const first=pend[0],ft=nextFocusTime(),sep=isEn()?', ':'، ',t0=localDate(today);
+ const res={source:'local',diagnosis:'',steps:[],tasks:[],tweaks:[],reschedule:[],encouragement:tt('خطوة صغيرة الآن أفضل من خطة مثالية لاحقاً.','A small step now beats a perfect plan later.')};
+ const S=(t,d)=>res.steps.push({t,d});
+ const mkT=(name,cat,dur,pri,date)=>({name,category:cat,date:date||t0,duration:dur,priority:pri||'medium',type:'task'});
+ if(mode==='rescue'){
+  const rem=todayRemainingFocus();res.reschedule=localReschedule();
+  res.diagnosis=tt('عندك '+over.length+' مهمة متأخرة و'+dueT.length+' مستحقة اليوم، والمتبقي من وقت التركيز في خطتك اليوم '+fmtDur(rem)+'. لا تحاول إنجاز كل شيء اليوم: اختر الأهم ووزّع الباقي على أيام فيها وقت فعلي.','You have '+over.length+' overdue and '+dueT.length+' due today, with '+fmtDur(rem)+' of planned focus time left today. Don\'t try to do everything today: pick what matters and spread the rest across days that have real capacity.');
+  const top=over.concat(dueT).slice(0,3);
+  S(tt('رتّب أولويات اليوم','Triage today'),top.length?tt('ابدأ بـ: ','Start with: ')+top.map(t=>t.name).join(sep):tt('لا توجد مهام متأخرة، يومك تحت السيطرة.','Nothing overdue — you\'re in control.'));
+  if(res.reschedule.length)S(tt('وزّع المتأخر','Spread the backlog'),tt('اقترحنا نقل '+res.reschedule.length+' مهمة إلى أيام فيها وقت تركيز فعلي. راجعها ثم اضغط «طبّق الجدولة».','We suggest moving '+res.reschedule.length+' task(s) to days with real focus capacity. Review them, then press “Apply schedule”.'));
+  S(tt('جلسة إنقاذ قصيرة','One rescue sprint'),tt('ابدأ جلسة 25 دقيقة على أول مهمة'+(ft?' عند '+ft:'')+' وجوالك بعيد عنك.','Run one 25-minute sprint on the first task'+(ft?' at '+ft:'')+' with your phone away.'));
+  return res;
+ }
+ switch(problem){
+  case 'procrastination':
+   res.diagnosis=tt('التسويف غالباً سببه أن المهمة تبدو كبيرة أو غامضة، وليس الكسل. الحل أن تصغّر البداية حتى تصبح بلا مقاومة.','Procrastination is usually about a task feeling big or vague — not laziness. The fix is to shrink the start until there\'s no resistance.');
+   S(tt('قاعدة الدقيقتين','The 2-minute rule'),tt('التزم بدقيقتين فقط من المهمة. غالباً ستكمل بعدها.','Commit to just two minutes. You will usually keep going.'));
+   S(tt('أصغر خطوة','Smallest step'),first?tt('افتح «'+first.name+'» وأنجز أول خطوة فقط: سطر أو مسألة أو رسالة.','Open “'+first.name+'” and do only the first step: one line, one problem, one message.'):tt('اكتب أهم مهمة اليوم في سطر واحد.','Write today\'s most important task in one line.'));
+   S(tt('حدّد موعد البداية','Fix a start time'),ft?tt('جلستك القادمة في خطتك عند '+ft+'. ابدأ فيها بلا تفاوض.','Your next focus session is at '+ft+'. Start it without negotiating.'):tt('اختر وقتاً محدداً للبدء اليوم.','Pick an exact time to start today.'));
+   if(first)res.tasks.push(mkT(tt('10 دقائق فقط على: ','Just 10 minutes on: ')+first.name,first.category||tt('تسويف','Procrastination'),10,'high'));
+   if(Number(user.session)===50)res.tweaks.push({key:'session',value:25,reason:tt('الجلسات الأقصر تجعل البدء أسهل.','Shorter sessions make starting easier.')});
+   break;
+  case 'overload':{
+   const top=pend.slice(0,3);res.reschedule=localReschedule();
+   res.diagnosis=tt('عندك '+pend.length+' مهمة غير منجزة. المشكلة ليست العدد بل غياب الأولويات: اليوم تحتاج 3 مهام فقط.','You have '+pend.length+' unfinished tasks. The problem isn\'t the count but the lack of priorities: today you only need 3.');
+   S(tt('اختر 3 فقط','Pick just 3'),top.length?top.map(t=>t.name).join(sep):tt('أضف مهامك أولاً من «مذكرتي السريعة».','Add your tasks first in Quick Notes.'));
+   S(tt('أجّل الباقي بوعي','Defer the rest on purpose'),tt('انقل ما لا يخص اليوم إلى تاريخ لاحق بدل تركه يتراكم أمامك.','Move what isn\'t for today to a later date instead of letting it pile up.'));
+   S(tt('أفرغ رأسك','Empty your head'),tt('اكتب أي شيء يشغل بالك في المذكرة فوراً ثم رتّبه لاحقاً.','Capture anything on your mind in Quick Notes right away and sort it later.'));
+   break}
+  case 'deadlines':
+   res.reschedule=localReschedule();
+   res.diagnosis=tt('عندك '+over.length+' مهمة متأخرة. الأهم الآن ليس لوم النفس بل فرزها: ما الذي لا يزال ضرورياً؟ وما الذي يمكن تأجيله أو الاعتذار عنه؟','You have '+over.length+' overdue task(s). What matters now isn\'t self-blame but triage: what is still necessary, and what can be postponed or dropped?');
+   S(tt('افرز المتأخر','Triage the backlog'),tt('رتّبها: مطلوبة اليوم، يمكن تأجيلها، أو يمكن إلغاؤها.','Sort them: needed today, can be postponed, or can be dropped.'));
+   S(tt('وزّعها على أيام فعلية','Spread across real days'),res.reschedule.length?tt('اقترحنا '+res.reschedule.length+' نقلة حسب سعة تركيزك الحقيقية.','We suggest '+res.reschedule.length+' move(s) based on your real focus capacity.'):tt('لا توجد مهام تحتاج نقلاً الآن.','Nothing needs moving right now.'));
+   S(tt('تواصل مبكراً','Communicate early'),tt('إن كان الموعد عند شخص آخر (معلم/مدير/عميل) فأخبره بجدول جديد واقعي قبل أن يسأل.','If someone else owns the deadline (teacher/manager/client), share a realistic new date before they ask.'));
+   break;
+  case 'focus':
+   res.diagnosis=tt('ضعف التركيز غالباً من تعدد المشتتات وطول الجلسات، لا من ضعف في قدراتك.','Poor focus usually comes from distractions and overly long sessions, not from lack of ability.');
+   S(tt('مهمة واحدة فقط','One task only'),tt('اختر مهمة واحدة لكل جلسة، وأغلق كل شيء آخر.','Pick one task per session and close everything else.'));
+   S(tt('أبعد الجوال','Move your phone away'),tt('ضعه في غرفة أخرى أو على وضع الطيران أثناء الجلسة.','Put it in another room or on airplane mode during the session.'));
+   S(tt('اعمل في ذروتك','Work at your peak'),tt('أصعب المهام في وقتك الأفضل: ','Hardest tasks at your best time: ')+(PEAKS[user.peak]?tt(PEAKS[user.peak][0],PEAKS[user.peak][1]):''));
+   if(Number(user.session)!==25)res.tweaks.push({key:'session',value:25,reason:tt('25 دقيقة مع راحة قصيرة أنسب لمن يتشتت بسهولة.','25 minutes with a short break suits easily distracted minds.')});
+   break;
+  case 'exams':{
+   const ex=pend.filter(t=>t.type==='exam'&&dayDiff(t.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0];
+   if(ex){
+    const n=dayDiff(ex.date);
+    res.diagnosis=tt('باقي '+n+' يوم على «'+ex.name+'». وقت ضيق لكنه كافٍ إذا قسّمته على أيام محددة وخصصت آخر يوم للمراجعة العامة.','There are '+n+' day(s) until “'+ex.name+'”. Tight but workable if you split it across specific days and keep the last day for a general review.');
+    for(let i=0;i<Math.min(Math.max(n,1),5);i++)res.tasks.push(mkT(tt('مراجعة للاختبار: ','Exam review: ')+ex.name,ex.category||tt('اختبارات','Exams'),45,'high',addDays(t0,i)));
+    S(tt('قسّم المنهج','Split the syllabus'),tt('وزّع المواضيع على الأيام المتبقية وابدأ بالأضعف.','Spread the topics over the remaining days, weakest first.'));
+    S(tt('حلّ نماذج بتوقيت','Timed practice'),tt('خصّص جلسة لحل نموذج كامل ثم راجع أخطاءك.','Dedicate a session to a full timed mock, then review your mistakes.'));
+    S(tt('آخر يوم','Final day'),tt('مراجعة خفيفة ونوم مبكر؛ لا مواضيع جديدة.','Light review and an early night — no new topics.'));
+   }else{
+    res.diagnosis=tt('لم أجد اختباراً قادماً في مهامك. أضف موعده من «مذكرتي السريعة» (النوع: اختبار) لأحسب لك خطة مراجعة دقيقة.','I can\'t find an upcoming exam in your tasks. Add it in Quick Notes (type: Exam) and I\'ll build an exact revision plan.');
+    S(tt('أضف الاختبار','Add the exam'),tt('اكتب اسمه وتاريخه كنوع «اختبار».','Enter its name and date with type “Exam”.'));
+   }
+   break}
+  case 'sleep':{
+   const sh=Math.round(day.sleepHours*10)/10;
+   res.diagnosis=sh<7?tt('نومك المخطط '+sh+' ساعات فقط، وهذا يضعف التركيز والذاكرة أكثر مما تتوقع.','Your planned sleep is only '+sh+' hours, which hurts focus and memory more than you\'d expect.'):tt('نومك المخطط '+sh+' ساعات جيد. المشكلة غالباً في الانتظام وما يسبق النوم.','Your planned '+sh+' hours is fine. The issue is usually consistency and the pre-sleep routine.');
+   if(sh<7){const ns=toMin(user.wake)-450,cand=Object.assign({},user,{sleep:hhmm(ns)});if(!timeConfigError(cand)&&hhmm(ns)!==user.sleep)res.tweaks.push({key:'sleep',value:hhmm(ns),reason:tt('يعطيك 7.5 ساعات نوم.','Gives you 7.5 hours of sleep.')})}
+   S(tt('ثبّت وقتي النوم والاستيقاظ','Fix bed & wake times'),tt('حتى في الإجازة؛ الانتظام أهم من عدد الساعات وحده.','Even on days off — consistency matters as much as hours.'));
+   S(tt('أطفئ الشاشات قبل النوم بنصف ساعة','Screens off 30 min before bed'),tt('خطتك تحتوي كتلة «تهيئة النوم» لهذا الغرض.','Your plan includes a “wind down” block for this.'));
+   S(tt('ضوء الصباح','Morning light'),tt('تعرّض للضوء بعد الاستيقاظ مباشرة لتضبط ساعتك الحيوية.','Get light right after waking to set your body clock.'));
+   break}
+  case 'energy':
+   res.diagnosis=tt('الإرهاق يعني غالباً أن الخطة أثقل من طاقتك أو تفتقد الحركة والراحة.','Fatigue usually means the plan is heavier than your energy or lacks movement and rest.');
+   S(tt('الأصعب في ذروتك','Hardest task at your peak'),tt('لا تبدأ يومك بالمهام السهلة إذا كانت ذروتك الآن.','Don\'t spend your peak time on easy tasks.'));
+   S(tt('حركة قصيرة','Short movement'),tt('10 دقائق مشي بين الجلسات ترفع الطاقة فعلاً.','10 minutes of walking between sessions truly lifts energy.'));
+   S(tt('راحة حقيقية','Real breaks'),tt('بعد كل جلسة استراحة بلا جوال: ماء وتمدد.','Phone-free breaks after each session: water and a stretch.'));
+   if(!user.exercise)res.tweaks.push({key:'exercise',value:true,reason:tt('يضيف وقتاً يومياً للحركة.','Adds daily time for movement.')});
+   if(Number(user.hours)>1.5)res.tweaks.push({key:'hours',value:Number(user.hours)-0.5,reason:tt('تخفيف بسيط يحميك من الاحتراق.','A small reduction protects you from burnout.')});
+   break;
+  case 'balance':
+   res.diagnosis=tt('التوازن لا يأتي بالصدفة؛ يحتاج وقتاً مجدولاً لنفسك وأهلك بنفس جدية الدوام.','Balance doesn\'t happen by accident; you need scheduled time for yourself and family, as seriously as work.');
+   S(tt('احجز وقتك أولاً','Book your time first'),tt('ضع وقتاً للأسرة والراحة في جدولك قبل أي مهمة إضافية.','Put family and rest time in your schedule before any extra task.'));
+   S(tt('حدّد وقت التوقف','Set a stop time'),tt('التزم بوقت ثابت لإنهاء العمل أو المذاكرة.','Commit to a fixed time to stop work or study.'));
+   res.tasks.push(mkT(tt('وقت لنفسي/لأسرتي بلا شاشات','Screen-free time for me / my family'),tt('توازن','Balance'),60,'medium'));
+   if(Number(user.hours)>2)res.tweaks.push({key:'hours',value:Number(user.hours)-1,reason:tt('يفتح مساحة لحياتك الشخصية.','Opens space for your personal life.')});
+   break;
+  case 'start':
+   res.diagnosis=tt('عدم معرفة البداية يعني أن المهام ما زالت في رأسك. أخرجها أولاً ثم اختر خطوة واحدة.','Not knowing where to start means tasks are still in your head. Get them out first, then pick one step.');
+   S(tt('أفرغ رأسك','Brain-dump'),tt('اكتب كل شيء في «مذكرتي السريعة» دون ترتيب.','Write everything into Quick Notes, unsorted.'));
+   S(tt('اختر 3','Pick 3'),tt('أهم ثلاث مهام لهذا الأسبوع فقط.','Only the top three tasks for this week.'));
+   S(tt('ابدأ بالأسهل أثراً','Start with the easiest win'),tt('خطوة صغيرة تعطيك زخماً.','A small step gives you momentum.'));
+   starterTasks(user).slice(0,3).forEach(t=>res.tasks.push(t));
+   break;
+  default:
+   res.diagnosis=tt('اكتب تفاصيل مشكلتك في الأعلى ثم اضغط «حلّل» ليحللها المدرّب الذكي. بدون الذكاء الاصطناعي سأعطيك قواعد عامة فقط.','Describe your problem above and press “Analyze” for the AI coach. Without AI, I can only give general rules.');
+   S(tt('حدّد ما يزعجك بدقة','Name the problem precisely'),tt('هل هو بدء المهام؟ كثرتها؟ التشتت؟ ضيق الوقت؟','Is it starting, volume, distraction, or lack of time?'));
+   S(tt('جرّب تغييراً واحداً لمدة 3 أيام','Try one change for 3 days'),tt('غيّر شيئاً واحداً ثم قيّم النتيجة.','Change one thing, then judge the result.'));
+ }
+ return res;
+}
+
+/* ---------- سياق المدرّب المرسل للخادم (ملخص فقط) ---------- */
+function coachContext(){
+ const pend=tasks.filter(t=>!t.done),w=buildDay(user,'work'),o=buildDay(user,'off');
+ return{userType:user.type||'other',goals:user.goals.map(k=>GOALS[k]?GOALS[k][0]:k),challenges:user.challenges.map(k=>CHALLENGES[k]?CHALLENGES[k][0]:k),
+  profile:{wake:user.wake,sleep:user.sleep,fixed:!!user.fixed,fs:user.fs,fe:user.fe,days:user.days,hours:user.hours,peak:user.peak,session:user.session,exercise:!!user.exercise},
+  plan:{sessionsWork:w.sessions,sessionsOff:o.sessions,sleepHours:w.sleepHours,remainingToday:todayRemainingFocus()},
+  tasks:pend.slice(0,25).map(t=>({name:t.name,category:t.category,date:t.date,duration:t.duration,priority:t.priority,type:t.type||'task'})),
+  overdue:pend.filter(t=>dayDiff(t.date)<0).length,dueToday:pend.filter(t=>dayDiff(t.date)===0).length,streak:typeof streakInfo==='function'?streakInfo().cur:0};
+}
+async function runCoach(mode){
+ if(coach.busy)return;
+ if(mode==='solve'&&!coach.problem&&coach.text.trim().length<5){toast(tt('اختر مشكلتك أو اكتب تفاصيلها أولاً.','Pick your problem or describe it first.'));return}
+ coach.busy=true;
+ const out=$('coachOut');if(out){out.innerHTML='';out.appendChild(mk('div',{class:'assistant-answer',text:tt('المدرّب يحلل وضعك...','The coach is analyzing your situation...')}))}
+ const local=localCoach(coach.problem||'other',mode);let res=local;
+ try{
+  let r;try{r=await fetch('/api/coach',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,problem:coach.problem,text:coach.text,lang:settings.lang,today:localDate(today),context:coachContext()})})}
+  catch(e){throw new Error(tt('تعذر الوصول إلى الخادم.','Could not reach the server.'))}
+  let data={};try{data=await r.json()}catch(e){}
+  if(!r.ok||!data.result)throw new Error(data.error||tt('تعذر الاتصال بالمدرّب.','Could not reach the coach.'));
+  const ai=data.result;
+  res={source:'ai',diagnosis:ai.diagnosis||local.diagnosis,steps:(ai.steps&&ai.steps.length)?ai.steps:local.steps,tasks:ai.tasks||[],tweaks:ai.tweaks||[],encouragement:ai.encouragement||local.encouragement,reschedule:local.reschedule};
+ }catch(err){res=Object.assign({},local,{note:err.message})}
+ res.tweaks=(res.tweaks||[]).filter(t=>t&&TWEAK_OK[t.key]&&TWEAK_OK[t.key](t.value)!==null);
+ coach.busy=false;coach.last=res;renderCoachResult(res);
+ return res;
+}
+function addCoachTasks(res,sel){
+ let n=0;res.tasks.forEach((t,i)=>{if(!sel[i])return;const date=t.date||localDate(today);if(tasks.some(x=>x.name===t.name&&x.date===date))return;tasks.push({id:Date.now()+i,name:t.name,category:t.category||tt('مدرّب','Coach'),date,duration:t.duration||30,priority:t.priority||'medium',type:t.type||'task',note:'',done:false});n++});
+ saveData();render();toast(n?tt('تمت إضافة '+n+' مهام ✅','Added '+n+' task(s) ✅'):tt('لا شيء جديد للإضافة.','Nothing new to add.'));return n;
+}
+function applyCoachReschedule(res,sel){
+ let n=0;res.reschedule.forEach((r,i)=>{if(!sel[i])return;const t=tasks.find(x=>x.id===r.id);if(t&&!t.done){t.date=r.to;n++}});
+ saveData();render();toast(n?tt('تم نقل '+n+' مهمة ✅','Moved '+n+' task(s) ✅'):tt('لم يتغير شيء.','Nothing changed.'));return n;
+}
+function renderCoachResult(res){
+ const out=$('coachOut');if(!out)return;out.innerHTML='';
+ out.appendChild(mk('div',{class:'sec-h',style:'margin-top:16px',text:res.source==='ai'?tt('✦ تحليل المدرّب الذكي','✦ AI coach analysis'):tt('🧩 تحليل المدرّب المحلي (بدون إنترنت)','🧩 Local coach analysis (offline)')}));
+ if(res.note)out.appendChild(mk('div',{class:'warn',text:res.note+' '+tt('هذه نتيجة المدرّب المحلي.','Showing the local coach result.')}));
+ out.appendChild(mk('div',{class:'assistant-answer',text:res.diagnosis}));
+ if(res.steps.length){out.appendChild(mk('div',{class:'sec-h',text:tt('خطواتك الآن','Your next steps')}));res.steps.forEach((s,i)=>out.appendChild(mk('div',{class:'tip'},mk('span',{class:'ic',text:String(i+1)}),mk('span',null,mk('b',{text:s.t}),s.d?mk('br'):null,s.d||''))))}
+ if(res.tasks.length){
+  const sel=res.tasks.map(()=>true);
+  out.appendChild(mk('div',{class:'sec-h',text:tt('مهام مقترحة','Suggested tasks')}));
+  res.tasks.forEach((t,i)=>out.appendChild(mk('div',{class:'habit'},mk('input',{type:'checkbox',class:'check',checked:true,onchange:e=>{sel[i]=e.target.checked},'aria-label':t.name}),mk('span',{class:'t',text:t.name+' • '+(t.date||localDate(today))+' • '+fmtDur(t.duration||30)}))));
+  out.appendChild(mk('div',{class:'tool-actions'},mk('button',{class:'btn',onclick:()=>addCoachTasks(res,sel),text:tt('＋ أضف المحدد إلى مهامي','＋ Add selected to my tasks')})));
+ }
+ if(res.reschedule.length){
+  const sel=res.reschedule.map(()=>true);
+  out.appendChild(mk('div',{class:'sec-h',text:tt('جدولة مقترحة للمتأخر','Suggested rescheduling')}));
+  res.reschedule.forEach((r,i)=>out.appendChild(mk('div',{class:'habit'},mk('input',{type:'checkbox',class:'check',checked:true,onchange:e=>{sel[i]=e.target.checked},'aria-label':r.task}),mk('span',{class:'t',text:r.task+' — '+r.from+' ← '+r.to}))));
+  out.appendChild(mk('div',{class:'tool-actions'},mk('button',{class:'btn teal',onclick:()=>applyCoachReschedule(res,sel),text:tt('طبّق الجدولة','Apply schedule')})));
+ }
+ if(res.tweaks.length){
+  out.appendChild(mk('div',{class:'sec-h',text:tt('تعديلات مقترحة على خطتك','Suggested plan changes')}));
+  res.tweaks.forEach(t=>{const b=mk('button',{class:'btn secondary',text:tt('طبّق','Apply'),onclick:()=>{if(applyTweak(t)){b.textContent='✓';b.disabled=true}}});out.appendChild(mk('div',{class:'habit'},mk('span',{class:'t'},mk('b',{text:tweakText(t)}),t.reason?mk('br'):null,t.reason||''),b))});
+ }
+ if(res.encouragement)out.appendChild(mk('div',{class:'note',style:'margin-top:14px',text:'💬 '+res.encouragement}));
+}
+function coachNudge(body){
+ const od=tasks.filter(t=>!t.done&&dayDiff(t.date)<0).length;if(!od)return;
+ body.appendChild(mk('div',{class:'warn',style:'margin-top:12px'},tt('عندك '+od+' مهمة متأخرة. دع المدرّب يعيد ترتيب يومك.','You have '+od+' overdue task(s). Let the coach re-plan your day.'),mk('br'),mk('button',{class:'btn teal',style:'margin-top:8px',onclick:()=>go('coach-rescue'),text:tt('🛟 أنقذ يومي','🛟 Rescue my day')})));
+}
+function renderCoach(){
+ const body=$('coachBody');if(!body)return;body.innerHTML='';
+ const rescue=curView==='coach-rescue';
+ $('coachTitle').textContent=rescue?tt('🛟 أنقذ يومي','🛟 Rescue my day'):tt('🤖 المدرّب الذكي — حل مشكلة في وقتك','🤖 AI Coach — fix a time problem');
+ $('coachSub').textContent=rescue?tt('متأخر؟ سنعيد ترتيب مهامك بحسب وقتك الفعلي','Behind? We\'ll re-plan your tasks around your real time'):tt('يحلل خطتك ومهامك ويقترح حلولاً قابلة للتنفيذ','Analyzes your plan and tasks and suggests doable fixes');
+ if(rescue){
+  const pend=tasks.filter(t=>!t.done),od=pend.filter(t=>dayDiff(t.date)<0).length,dt=pend.filter(t=>dayDiff(t.date)===0).length;
+  const card=(k,v)=>mk('div',{class:'sum-card'},mk('small',{text:k}),mk('b',{text:v}));
+  body.appendChild(mk('div',{class:'sum-grid'},card(tt('متأخرة','Overdue'),String(od)),card(tt('مستحقة اليوم','Due today'),String(dt)),card(tt('تركيز متبقٍ اليوم','Focus left today'),hasPlan()?fmtDur(todayRemainingFocus()):'—')));
+  body.appendChild(mk('button',{class:'btn teal',style:'width:100%',onclick:()=>runCoach('rescue'),text:tt('✦ أعد ترتيب يومي','✦ Re-plan my day')}));
+ }else{
+  body.appendChild(mk('div',{class:'note',style:'margin:0 0 12px',text:tt('اختر مشكلتك (أو اكتبها)، وسيعطيك المدرّب خطوات وتعديلات مبنية على خطتك ومهامك الفعلية.','Pick your problem (or describe it) and the coach gives steps and changes based on your real plan and tasks.')}));
+  const chips=mk('div',{class:'chips'});
+  const draw=()=>{chips.innerHTML='';Object.keys(PROBLEMS).forEach(k=>chips.appendChild(chipBtn(PROBLEMS[k][2]+' '+tt(PROBLEMS[k][0],PROBLEMS[k][1]),coach.problem===k,()=>{coach.problem=coach.problem===k?'':k;draw()})))};draw();
+  body.appendChild(chips);
+  const ta=mk('textarea',{rows:'3',style:'margin-top:12px',placeholder:tt('اشرح مشكلتك باختصار (اختياري): مثلاً «أبدأ المذاكرة وأضيع في الجوال»','Describe it briefly (optional): e.g. “I start studying and get lost on my phone”'),oninput:()=>{coach.text=ta.value.slice(0,1200)}});ta.value=coach.text;
+  body.appendChild(ta);
+  body.appendChild(mk('button',{class:'btn',style:'width:100%;margin-top:10px',onclick:()=>runCoach('solve'),text:tt('✦ حلّل مشكلتي','✦ Analyze my problem')}));
+ }
+ body.appendChild(mk('div',{id:'coachOut'}));
+ body.appendChild(mk('div',{class:'note',text:tt('عند استخدام الذكاء الاصطناعي يُرسل ملخص خطتك وأسماء مهامك فقط (بدون اسمك). إن لم يتوفر الاتصال يعمل المدرّب المحلي تلقائياً. للأمور الصحية أو النفسية استشر مختصاً.','When using AI, only a summary of your plan and task names are sent (not your name). If unavailable, the local coach takes over automatically. For health or mental-health matters, consult a professional.')}));
 }
 
 /* English dictionary: Arabic UI text -> English (exact-match, whitespace-trimmed) */
