@@ -1,17 +1,26 @@
 {
-  "name": "وقتي — مخططك الذكي",
+  "id": "/",
+  "name": "وقتي — مخططك الذكي لتنظيم الوقت",
   "short_name": "وقتي",
-  "start_url": "./index.html",
+  "description": "أجب عن أسئلة بسيطة واحصل على خطة يومية وأسبوعية مخصصة: للطالب والجامعي والموظف وكل من يريد تنظيم وقته.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html#home",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#0b1020",
-  "theme_color": "#111827",
-  "description": "مخطط ذكي لتنظيم الوقت والدراسة والعمل",
+  "theme_color": "#0b1020",
+  "categories": ["productivity", "education", "lifestyle"],
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "جدول اليوم", "short_name": "اليوم", "url": "./index.html#plan-day", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "إضافة مهمة", "short_name": "مهمة", "url": "./index.html#tasks-list", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "جلسة تركيز", "short_name": "تركيز", "url": "./index.html#tools-focus", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }

@@ -1,5 +1,5 @@
-const CACHE = 'waqti-v7';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './supabase-config.js'];
+const CACHE = 'waqti-v3';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
